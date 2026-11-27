@@ -4,8 +4,8 @@
 	branch = main
 [submodule "submodules/Penumbra.GameData"]
 	path = submodules/Penumbra.GameData
-	url = https://github.com/Ottermandias/Penumbra.GameData
-	branch = main
+	url = https://github.com/EnderWolf50/Penumbra.GameData.git
+	branch = api13-customizeplus
 [submodule "submodules/Penumbra.Api"]
 	path = submodules/Penumbra.Api
 	url = https://github.com/Ottermandias/Penumbra.Api.git
