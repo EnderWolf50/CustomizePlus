@@ -6,15 +6,15 @@ d7af8cf4a6	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	26	log
 1dbbf30492	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	97	preserve	-	 ({0})			
 80b28444f2	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	97	preserve	-	Unknown			
 b727e72b1b	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	98	preserve	-	{0}			
-ae80b1da60	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	100	translate	P1	 (Bell)	!Bell=鬧鈴#Addon:16282:0;Summoning Bell=傳喚鈴#Item:7064:0	 (傳喚鈴)	
-a7a22a9497	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	101	translate	P1	 (Mannequin)	Mannequin=服裝模特#Item:23846:0	 (服裝模特)	
-269630e713	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	102	translate	P1	 (Retainer)	Retainer=僱員#Addon:532:0	 (僱員)	
+ae80b1da60	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	100	translate	P1	 (Bell)	!Bell=鬧鈴#Addon:16282:0;Summoning Bell=傳喚鈴#Item:7064:0	 (傳喚鈴)	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs:386
+a7a22a9497	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	101	translate	P1	 (Mannequin)	Mannequin=服裝模特#Item:23846:0	 (服裝模特)	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs:386
+269630e713	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	102	translate	P1	 (Retainer)	Retainer=僱員#Addon:532:0	 (僱員)	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs:386
 a506d7bc45	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	104	preserve	-	 ({0})			
 fb18350bb7	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	105	preserve	-	Mount	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0		composed inside CustomizePlus.GameData, which has no Loc; whole ' (Mount)' string never matches a key
 acdafd30db	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	106	preserve	-	Companion	Companion=搭檔#Addon:3511:0		composed inside CustomizePlus.GameData, which has no Loc
 959ac4075c	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	107	preserve	-	Accessory			composed inside CustomizePlus.GameData, which has no Loc
 b6dcfd28e8	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	108	preserve	-	Owned {0}	Owned=已獲得#Addon:11434:0		composed inside CustomizePlus.GameData, which has no Loc
-ab9a9f240d	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	110	translate	P1	 (NPC)	NPC=NPC#glossary	 (NPC)	
+ab9a9f240d	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	110	translate	P1	 (NPC)	NPC=NPC#glossary	 (NPC)	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs:386
 a863fad279	CustomizePlus.GameData/Extensions/ActorIdentifierExtensions.cs	111	preserve	-				
 b2d668ea0c	CustomizePlus.GameData/Hooks/Objects/CharacterDestructor.cs	20	internal-id	-	Character Destructor	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0		
 0f8fd7c3e9	CustomizePlus.GameData/Hooks/Objects/CopyCharacter.cs	16	internal-id	-	Copy Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0		
@@ -996,7 +996,7 @@ bc0045cb81	CustomizePlus/UI/Windows/CPlusChangeLog.cs	233	translate	P2	Added opt
 ce5a977fef	CustomizePlus/UI/Windows/CPlusChangeLog.cs	234	translate	P2	Enabled profiles can no longer be set as default profile.	profile=設定檔#glossary	已啟用的設定檔不再能設為預設設定檔。	
 d0b53e08f8	CustomizePlus/UI/Windows/CPlusChangeLog.cs	235	translate	P2	Fixed current player character's profile applying to special actors (portraits, etc) of other characters.	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary	修正目前玩家角色的設定檔套用至其他角色特殊角色（肖像等）的問題。	
 e9292a3a7e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	236	translate	P2	Fixed temporary profile being removed when closing inspection window of character with active temporary profile.	!Fixed=固定#Addon:7982:0;Examine=查看#Addon:58:0;profile=設定檔#glossary	修正關閉有啟用臨時設定檔之角色的查看視窗時，臨時設定檔被移除的問題。	
-254d2e6cd4	CustomizePlus/UI/Windows/CPlusChangeLog.cs	237	translate	P2	Fixed profile not applying if it was enabled shortly after doing penumbra redraw.	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary	修正設定檔在執行 penumbra 重繪後不久啟用時未套用的問題。	
+254d2e6cd4	CustomizePlus/UI/Windows/CPlusChangeLog.cs	237	translate	P2	Fixed profile not applying if it was enabled shortly after doing penumbra redraw.	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary;redraw=重繪#glossary	修正設定檔在執行 penumbra 重繪後不久啟用時未套用的問題。	
 8b8522ec2c	CustomizePlus/UI/Windows/CPlusChangeLog.cs	238	translate	P2	Fixed issue when switching to a different profile did not reflect on special actors (portraits, etc).	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary	修正切換至其他設定檔時，未反映在特殊角色（肖像等）上的問題。	
 dede4707fd	CustomizePlus/UI/Windows/CPlusChangeLog.cs	239	translate	P2	Fixed legacy IPC's RevertCharacter method leaking exceptions. (2.0.2.4)	!Fixed=固定#Addon:7982:0	修正舊版 IPC 的 RevertCharacter 方法洩漏例外的問題。（2.0.2.4）	
 28e1d456c9	CustomizePlus/UI/Windows/CPlusChangeLog.cs	240	translate	P2	Source code maintenance - external libraries update, refactoring, cleanup.		原始碼維護 - 外部函式庫更新、重構、清理。	
@@ -1493,11 +1493,11 @@ ac5e01f8b1	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystem
 9f27d70f78	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	306	translate	P1	Try to import a template from your clipboard.	template=範本#glossary	嘗試從剪貼簿匯入範本。	
 b0129952ae	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	319	internal-id	-				
 a393f27c93	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	323	translate	P0	Could not import data from clipboard.		無法從剪貼簿匯入資料。	
-d820a58111	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	329	translate	P1	Import a template from anamnesis pose file (scaling only)	template=範本#glossary	從 anamnesis 姿勢檔案匯入範本（僅縮放）	
+d820a58111	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	329	translate	P1	Import a template from anamnesis pose file (scaling only)	template=範本#glossary;pose=姿勢#glossary	從 anamnesis 姿勢檔案匯入範本（僅縮放）	
 d35a183167	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	339	translate	P1	Import Pose File	!Pose=動作#Addon:14690:0	匯入姿勢檔案	
 d2c1fb11e3	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	339	preserve	-	.pose			
-7d7826d219	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	352	translate	P0	Selected anamnesis pose file doesn't contain any scaled bones		所選的 anamnesis 姿勢檔案不含任何已縮放的骨骼	
-50f4a5c64d	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	361	translate	P0	Error parsing anamnesis pose file at '{0}'		解析位於「{0}」的 anamnesis 姿勢檔案時發生錯誤	
+7d7826d219	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	352	translate	P0	Selected anamnesis pose file doesn't contain any scaled bones	pose=姿勢#glossary	所選的 anamnesis 姿勢檔案不含任何已縮放的骨骼	
+50f4a5c64d	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	361	translate	P0	Error parsing anamnesis pose file at '{0}'	pose=姿勢#glossary	解析位於「{0}」的 anamnesis 姿勢檔案時發生錯誤	
 24e0f4d370	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	366	log	-	 NO valid file has been selected. 			
 507a8ad3b0	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	379	translate	P1	No template selected.	template=範本#glossary	未選擇範本。	
 e2aea2240d	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	380	translate	P1	Clone the currently selected template to a duplicate	template=範本#glossary	將目前選擇的範本複製為副本	
