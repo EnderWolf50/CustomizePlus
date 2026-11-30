@@ -685,7 +685,7 @@ d5e707a4dc	CustomizePlus/Core/Services/SupportLogBuilderService.cs	127	preserve	
 8f0e1698cb	CustomizePlus/Core/Services/SupportLogBuilderService.cs	140	preserve	-	 (Disabled)			support info copied for the developers' Discord; stays English
 c06d041910	CustomizePlus/Core/Services/UserNotifierService.cs	44	translate	P0	You are running testing version of Customize+! Some features like integration with other plugins might not function correctly.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Some=簡單顯示#Addon:4151:0	您正在執行 Customize+ 的測試版本！部分功能，例如與其他插件的整合，可能無法正常運作。	
 056049d56d	CustomizePlus/CustomizePlus.json	4	hardcoded	P0	Customize your character beyond FFXIV's limitations.		突破 FFXIV 的限制，自訂您的角色。	
-cbc3ec0f62	CustomizePlus/CustomizePlus.json	5	hardcoded	P0	A plugin that allows you to customize your character beyond FFXIV limitations by directly editing bone parameters.	plugin=插件#glossary;bone=骨骼#glossary	直接編輯骨骼參數，突破 FFXIV 限制自訂您角色的插件。	
+cbc3ec0f62	CustomizePlus/CustomizePlus.json	5	hardcoded	P0	A plugin that allows you to customize your character beyond FFXIV limitations by directly editing bone parameters.	plugin=插件#glossary;bone=骨骼#glossary	可直接編輯骨骼參數，讓您自訂角色超出 FFXIV 原有限制的插件。	
 7e9d105c27	CustomizePlus/Game/Services/ChatService.cs	19	preserve	-	[Customize+] {0}			
 e31ff817d9	CustomizePlus/Game/Services/EmoteService.cs	27	log	-	Actor {0} EmoteId: {1} | Sitting: {2}			
 09910036cc	CustomizePlus/Game/Services/GPose/ExternalTools/PosingModeDetectService.cs	32	preserve	-	41 0F 29 24 12			
@@ -880,7 +880,7 @@ c7803f7989	CustomizePlus/UI/Windows/CPlusChangeLog.cs	76	translate	P2	Added the 
 bfcd25c2dc	CustomizePlus/UI/Windows/CPlusChangeLog.cs	78	translate	P2	Added Profile.SetPriorityByUniqueId IPC endpoint. (by CordeliaMist)	!profile=設定檔#glossary	新增 Profile.SetPriorityByUniqueId IPC 端點。（by CordeliaMist）	
 4569dc09b3	CustomizePlus/UI/Windows/CPlusChangeLog.cs	79	translate	P2	Bone propagation settings are now returned where applicable. (by abelfreyja)	bone=骨骼#glossary	現在會在適用時傳回骨骼傳遞設定。（by abelfreyja）	
 fdbd150248	CustomizePlus/UI/Windows/CPlusChangeLog.cs	82	log	-	Version 2.0.7.27			
-00d9269400	CustomizePlus/UI/Windows/CPlusChangeLog.cs	83	translate	P2	Added ability to toggle template in a profile without removing it. (by Caraxi)	profile=設定檔#glossary;template=範本#glossary	新增在設定檔中切換範本而不需移除的功能。（by Caraxi）	
+00d9269400	CustomizePlus/UI/Windows/CPlusChangeLog.cs	83	translate	P2	Added ability to toggle template in a profile without removing it. (by Caraxi)	profile=設定檔#glossary;template=範本#glossary	新增在設定檔中開啟或停用範本，無須將它移除的功能。（by Caraxi）	
 bfca21d53e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	84	translate	P2	IPC version updated to 6.2.		IPC 版本更新至 6.2。	
 bccfe542fa	CustomizePlus/UI/Windows/CPlusChangeLog.cs	85	translate	P2	Added Profile.GetTemplates, Profile.EnableTemplateByUniqueId, Profile.DisableTemplateByUniqueId IPC endpoints. (by Caraxi)	!profile=設定檔#glossary	新增 Profile.GetTemplates、Profile.EnableTemplateByUniqueId、Profile.DisableTemplateByUniqueId IPC 端點。（by Caraxi）	
 ca451e6563	CustomizePlus/UI/Windows/CPlusChangeLog.cs	86	translate	P2	Fixed crash when trying to open template/profile tab if there is a template/profile with empty name. (2.0.7.25)	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary;template=範本#glossary	修正存在名稱為空的範本／設定檔時，嘗試開啟範本／設定檔分頁會當機的問題。（2.0.7.25）	
@@ -957,8 +957,8 @@ d1ec8b2d12	CustomizePlus/UI/Windows/CPlusChangeLog.cs	181	translate	P2	Fixed inc
 07b35c2bf9	CustomizePlus/UI/Windows/CPlusChangeLog.cs	185	log	-	Version 2.0.6.0			
 7e341d1450	CustomizePlus/UI/Windows/CPlusChangeLog.cs	186	translate	P2	IPC has been re-enabled.		IPC 已重新啟用。	
 e4865db174	CustomizePlus/UI/Windows/CPlusChangeLog.cs	187	translate	P2	If you are regular user you have to wait until other plugins implement necessary changes. Please ask developers of those plugins for further information.		若您是一般使用者，必須等其他插件實作必要的變更。詳細資訊請洽詢那些插件的開發者。	
-488641ebda	CustomizePlus/UI/Windows/CPlusChangeLog.cs	188	translate	P2	Breaking change: IPC version has been bumped to 5.0		重大變更：IPC 版本已提升至 5.0	
-1fde5af27e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	189	translate	P2	Breaking change: All functions now operate using object table indices. This has been made in order to be more in line with how this is being handled by other major plugins and to try to minimize the chances of being affected by broken things in Dalamud again.	Dalamud=Dalamud#glossary	重大變更：所有函式現在改用物件表索引運作。這是為了與其他主要插件的處理方式更一致，並盡量降低再次受到 Dalamud 損壞影響的機會。	
+488641ebda	CustomizePlus/UI/Windows/CPlusChangeLog.cs	188	translate	P2	Breaking change: IPC version has been bumped to 5.0		不相容變更：IPC 版本已升至 5.0	
+1fde5af27e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	189	translate	P2	Breaking change: All functions now operate using object table indices. This has been made in order to be more in line with how this is being handled by other major plugins and to try to minimize the chances of being affected by broken things in Dalamud again.	Dalamud=Dalamud#glossary	不相容變更：所有函式現在改用物件表索引運作。這是為了與其他主要插件的處理方式更一致，並盡量降低再次受到 Dalamud 功能故障影響的機會。	
 1533dff8bf	CustomizePlus/UI/Windows/CPlusChangeLog.cs	190	translate	P2	Dawntrail facial bones have been categorized. Contribution by Kaze. (2.0.5.1)	Dawntrail=黃金之章#Addon:8175:0	黃金之章的臉部骨骼已分類。由 Kaze 貢獻。（2.0.5.1）	
 9611d3e853	CustomizePlus/UI/Windows/CPlusChangeLog.cs	191	translate	P2	"Renamed all mentions of IVCS to ""IVCS Compatible"" to reflect that it is now possible to use alternative IVCS-compatible skeletons for IVCS mods."		將所有 IVCS 的稱呼改為「IVCS 相容」，以反映現在可以為 IVCS 模組使用其他相容 IVCS 的骨架。	
 2a67c465fb	CustomizePlus/UI/Windows/CPlusChangeLog.cs	192	translate	P2	Fixed negative values not working with Root bone.	!Fixed=固定#Addon:7982:0;bone=骨骼#glossary	修正負值對根骨骼無效的問題。	
@@ -978,7 +978,7 @@ a52aaed15a	CustomizePlus/UI/Windows/CPlusChangeLog.cs	201	translate	P2	"All new 
 2f3650be30	CustomizePlus/UI/Windows/CPlusChangeLog.cs	210	translate	P2	"Fixed ""Limit to my creatures"" setting not working correctly. (2.0.4.2)"	!Fixed=固定#Addon:7982:0	修正「Limit to my creatures」設定無法正常運作的問題。（2.0.4.2）	
 ba58efe13a	CustomizePlus/UI/Windows/CPlusChangeLog.cs	211	translate	P2	Added additional logging. (2.0.4.2)		新增額外的記錄。（2.0.4.2）	
 dcefd36d72	CustomizePlus/UI/Windows/CPlusChangeLog.cs	214	log	-	Version 2.0.4.1			
-82f62b60f7	CustomizePlus/UI/Windows/CPlusChangeLog.cs	215	translate	P2	Added support for new worlds.		新增對新伺服器的支援。	
+82f62b60f7	CustomizePlus/UI/Windows/CPlusChangeLog.cs	215	translate	P2	Added support for new worlds.		新增對新 World 的支援。	
 987ef3eb55	CustomizePlus/UI/Windows/CPlusChangeLog.cs	216	translate	P2	Source code maintenance - external libraries update.		原始碼維護 - 外部函式庫更新。	
 f9005c71d5	CustomizePlus/UI/Windows/CPlusChangeLog.cs	219	log	-	Version 2.0.4.0			
 3ec6c67264	CustomizePlus/UI/Windows/CPlusChangeLog.cs	220	translate	P2	Version 3 IPC has been removed, any plugins still relying on it will stop working until updated.		第 3 版 IPC 已移除，仍依賴它的插件在更新前將無法運作。	
@@ -994,11 +994,11 @@ ac5c357f1e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	230	translate	P2	Try-On, D
 7ccad3b090	CustomizePlus/UI/Windows/CPlusChangeLog.cs	232	translate	P2	Inspect window	!Inspect=調查#Addon:10736:0;Examine=查看#Addon:58:0	查看視窗	
 bc0045cb81	CustomizePlus/UI/Windows/CPlusChangeLog.cs	233	translate	P2	Added option to configure if template editor preview character should be automatically set to current character when you login. This is disabled by default.	template=範本#glossary	新增選項，設定登入時是否自動將範本編輯器預覽角色設為目前角色。此選項預設停用。	
 ce5a977fef	CustomizePlus/UI/Windows/CPlusChangeLog.cs	234	translate	P2	Enabled profiles can no longer be set as default profile.	profile=設定檔#glossary	已啟用的設定檔不再能設為預設設定檔。	
-d0b53e08f8	CustomizePlus/UI/Windows/CPlusChangeLog.cs	235	translate	P2	Fixed current player character's profile applying to special actors (portraits, etc) of other characters.	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary	修正目前玩家角色的設定檔套用至其他角色特殊角色（肖像等）的問題。	
+d0b53e08f8	CustomizePlus/UI/Windows/CPlusChangeLog.cs	235	translate	P2	Fixed current player character's profile applying to special actors (portraits, etc) of other characters.	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary	修正目前玩家角色的設定檔被套用到其他角色的特殊呈現物件（例如肖像）的問題。	
 e9292a3a7e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	236	translate	P2	Fixed temporary profile being removed when closing inspection window of character with active temporary profile.	!Fixed=固定#Addon:7982:0;Examine=查看#Addon:58:0;profile=設定檔#glossary	修正關閉有啟用臨時設定檔之角色的查看視窗時，臨時設定檔被移除的問題。	
 254d2e6cd4	CustomizePlus/UI/Windows/CPlusChangeLog.cs	237	translate	P2	Fixed profile not applying if it was enabled shortly after doing penumbra redraw.	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary;redraw=重繪#glossary	修正設定檔在執行 penumbra 重繪後不久啟用時未套用的問題。	
 8b8522ec2c	CustomizePlus/UI/Windows/CPlusChangeLog.cs	238	translate	P2	Fixed issue when switching to a different profile did not reflect on special actors (portraits, etc).	!Fixed=固定#Addon:7982:0;profile=設定檔#glossary	修正切換至其他設定檔時，未反映在特殊角色（肖像等）上的問題。	
-dede4707fd	CustomizePlus/UI/Windows/CPlusChangeLog.cs	239	translate	P2	Fixed legacy IPC's RevertCharacter method leaking exceptions. (2.0.2.4)	!Fixed=固定#Addon:7982:0	修正舊版 IPC 的 RevertCharacter 方法洩漏例外的問題。（2.0.2.4）	
+dede4707fd	CustomizePlus/UI/Windows/CPlusChangeLog.cs	239	translate	P2	Fixed legacy IPC's RevertCharacter method leaking exceptions. (2.0.2.4)	!Fixed=固定#Addon:7982:0	修正舊版 IPC 的 RevertCharacter 方法會將例外傳到呼叫端的問題。（2.0.2.4）	
 28e1d456c9	CustomizePlus/UI/Windows/CPlusChangeLog.cs	240	translate	P2	Source code maintenance - external libraries update, refactoring, cleanup.		原始碼維護 - 外部函式庫更新、重構、清理。	
 d21499c970	CustomizePlus/UI/Windows/CPlusChangeLog.cs	243	log	-	Version 2.0.2.2			
 11c718170e	CustomizePlus/UI/Windows/CPlusChangeLog.cs	244	translate	P2	Added brand new IPC (version 4) for cross-plugin interraction. (2.0.2.0)	plugin=插件#glossary	新增全新的 IPC（第 4 版），用於跨插件互動。（2.0.2.0）	
@@ -1144,7 +1144,7 @@ c43dd9ebfe	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	414	pres
 cae8fc0f4d	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	420	log	-	Error code {0} while calling Profile.GetTemplates			
 7d2a6365ce	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	427	translate	P2	Cutscene actor index:	cutscene=過場動畫#glossary	過場動畫角色索引：	
 efcec0346a	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	429	internal-id	-				
-9856628f4d	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	431	translate	P2	Cutscene actor parent index:	cutscene=過場動畫#glossary	過場動畫角色父索引：	
+9856628f4d	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	431	translate	P2	Cutscene actor parent index:	cutscene=過場動畫#glossary	過場動畫角色的父物件索引：	
 fc5e49a246	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	433	internal-id	-				
 ffcb4c5125	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	435	preserve	-	GameState.GetCutsceneParentIndex			
 91cb7ba88a	CustomizePlus/UI/Windows/MainWindow/Tabs/Debug/IPCTestTab.cs	445	log	-	No parent for actor or actor not found while caling GetCutsceneParentIndex	Not Found=不存在#OnlineStatus:9:6		
@@ -1258,7 +1258,7 @@ b62d15511d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	116
 c463cb1567	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	119	internal-id	-	btn			
 2dd3e217f3	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	120	internal-id	-	name			
 628067ed2d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	121	internal-id	-	path			
-f031475be4	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	130	translate	P1	Remove from selection.		從選擇中移除。	
+f031475be4	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	130	translate	P1	Remove from selection.		取消選取。	
 fea6c78d09	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	139	translate	P1	Incognito is active	incognito=匿名#glossary	匿名模式已啟用	
 6b5422b76e	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	145	internal-id	-				
 6415c4e787	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	159	translate	P1	Add character		新增角色	
@@ -1299,7 +1299,7 @@ bfd0c15579	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	357
 10c2feaf76	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	380	translate	P1	Remove this character from the profile.\nHold {0} to remove.	Hold=按住#Addon:7793:0;profile=設定檔#glossary	從設定檔中移除此角色。\n按住 {0} 以移除。	
 5cba722d20	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	386	preserve	-	{0}{1}			
 2abc178f83	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	386	translate	P1	Incognito	incognito=匿名#glossary	匿名	glossary: incognito=匿名
-840bcf6724	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	412	translate	P1	This character is being affected by temporary profile set by external plugin. This profile will not be applied!	plugin=插件#glossary;profile=設定檔#glossary	此角色正受到外部插件設定的臨時設定檔影響。此設定檔將不會套用！	
+840bcf6724	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	412	translate	P1	This character is being affected by temporary profile set by external plugin. This profile will not be applied!	plugin=插件#glossary;profile=設定檔#glossary	外部插件設定的臨時設定檔目前正套用至此角色。您正在編輯的設定檔不會套用！	
 e2d2cae13f	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	414	translate	P1	Several profiles are trying to affect this character. This profile will not be applied!	profile=設定檔#glossary	有多個設定檔正嘗試影響此角色。此設定檔將不會套用！	
 c2fed8e9a6	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	415	translate	P1	Several profiles are trying to affect this character. This profile is being applied.	profile=設定檔#glossary	有多個設定檔正嘗試影響此角色。此設定檔正在套用。	
 62f2807b00	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	425	internal-id	-	TemplateTable			
@@ -1515,7 +1515,7 @@ fac39e64c0	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	1
 d2b50a33c8	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	135	internal-id	-	btn			
 1d9ba9752a	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	136	internal-id	-	name			
 154c2259a9	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	137	internal-id	-	path			
-2ca7aa3875	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	146	translate	P1	Remove from selection.		從選擇中移除。	
+2ca7aa3875	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	146	translate	P1	Remove from selection.		取消選取。	
 8188418a27	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	155	translate	P1	Incognito is active	incognito=匿名#glossary	匿名模式已啟用	
 2a4dc29be5	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	161	internal-id	-				
 61cae3dd6d	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	178	translate	P1	{0} bone editing	bone=骨骼#glossary	{0}骨骼編輯	
