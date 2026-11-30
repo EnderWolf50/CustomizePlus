@@ -99,11 +99,11 @@ public class MainWindow : Window, IDisposable
         {
             LockWindowClosureIfNeeded();
             ImGuiEx.EzTabBar("##tabs", null, _switchToTab, [
-                ("Settings", _settingsTab.Draw, null, true),
-                ("Templates", _templatesTab.Draw, null, true),
-                ("Profiles", _profilesTab.Draw, null, true),
-                (_configuration.DebuggingModeEnabled ? "IPC Test" : null, _ipcTestTab.Draw, ImGuiColors.DalamudGrey, true),
-                (_configuration.DebuggingModeEnabled ? "State monitoring" : null, _stateMonitoringTab.Draw, ImGuiColors.DalamudGrey, true),
+                (Loc.T("Settings"), _settingsTab.Draw, null, true),
+                (Loc.T("Templates"), _templatesTab.Draw, null, true),
+                (Loc.T("Profiles"), _profilesTab.Draw, null, true),
+                (_configuration.DebuggingModeEnabled ? Loc.T("IPC Test") : null, _ipcTestTab.Draw, ImGuiColors.DalamudGrey, true),
+                (_configuration.DebuggingModeEnabled ? Loc.T("State monitoring") : null, _stateMonitoringTab.Draw, ImGuiColors.DalamudGrey, true),
             ]);
 
             _switchToTab = null;
@@ -121,7 +121,7 @@ public class MainWindow : Window, IDisposable
     public void OpenSettings()
     {
         IsOpen = true;
-        _switchToTab = "Settings";
+        _switchToTab = Loc.T("Settings");
     }
 
     private void LockWindowClosureIfNeeded()
@@ -150,7 +150,7 @@ public class MainWindow : Window, IDisposable
         {
             new TickScheduler(() =>
             {
-                _switchToTab = "Templates";
+                _switchToTab = Loc.T("Templates");
 
                 //To make sure the tab has switched, ugly but imgui is shit and I don't trust it.
                 _actionAfterTabSwitch = () => { _templateEditorEvent.Invoke(TemplateEditorEvent.Type.EditorEnableRequestedStage2, template); };

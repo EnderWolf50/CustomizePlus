@@ -31,23 +31,23 @@ public partial class PopupSystem
 
     private void RegisterMessages()
     {
-        RegisterPopup(Messages.ActionError, "Error while performing selected action.\nDetails have been printed to Dalamud log (/xllog in chat).");
-        RegisterPopup(Messages.ActionDone, "Action performed successfully.");
+        RegisterPopup(Messages.ActionError, Loc.T("Error while performing selected action.\nDetails have been printed to Dalamud log (/xllog in chat)."));
+        RegisterPopup(Messages.ActionDone, Loc.T("Action performed successfully."));
 
-        RegisterPopup(Messages.FantasiaPlusDetected, "Customize+ detected that you have Fantasia+ installed.\nPlease delete or turn it off and restart your game to use Customize+.");
+        RegisterPopup(Messages.FantasiaPlusDetected, Loc.T("Customize+ detected that you have Fantasia+ installed.\nPlease delete or turn it off and restart your game to use Customize+."));
 
-        RegisterPopup(Messages.IPCProfileRemembered, "Current profile has been copied into memory");
-        RegisterPopup(Messages.IPCGetProfileByIdRemembered, "GetProfileByUniqueId result has been copied into memory");
-        RegisterPopup(Messages.IPCSetProfileToChrDone, "SetProfileToCharacter has been called with data from memory, profile id printed to log");
-        RegisterPopup(Messages.IPCRevertDone, "DeleteTemporaryProfileByUniqueId has been called");
-        RegisterPopup(Messages.IPCCopiedToClipboard, "Copied into clipboard");
-        RegisterPopup(Messages.IPCSuccessfullyExecuted, "Successfully executed");
-        RegisterPopup(Messages.IPCEnableProfileByIdDone, "Enable profile by id has been called");
-        RegisterPopup(Messages.IPCDisableProfileByIdDone, "Disable profile by id has been called");
+        RegisterPopup(Messages.IPCProfileRemembered, Loc.T("Current profile has been copied into memory"));
+        RegisterPopup(Messages.IPCGetProfileByIdRemembered, Loc.T("GetProfileByUniqueId result has been copied into memory"));
+        RegisterPopup(Messages.IPCSetProfileToChrDone, Loc.T("SetProfileToCharacter has been called with data from memory, profile id printed to log"));
+        RegisterPopup(Messages.IPCRevertDone, Loc.T("DeleteTemporaryProfileByUniqueId has been called"));
+        RegisterPopup(Messages.IPCCopiedToClipboard, Loc.T("Copied into clipboard"));
+        RegisterPopup(Messages.IPCSuccessfullyExecuted, Loc.T("Successfully executed"));
+        RegisterPopup(Messages.IPCEnableProfileByIdDone, Loc.T("Enable profile by id has been called"));
+        RegisterPopup(Messages.IPCDisableProfileByIdDone, Loc.T("Disable profile by id has been called"));
 
-        RegisterPopup(Messages.TemplateEditorActiveWarning, "You need to stop bone editing before doing this action");
-        RegisterPopup(Messages.ClipboardDataUnsupported, "Clipboard data you are trying to use cannot be used in this version of Customize+.");
+        RegisterPopup(Messages.TemplateEditorActiveWarning, Loc.T("You need to stop bone editing before doing this action"));
+        RegisterPopup(Messages.ClipboardDataUnsupported, Loc.T("Clipboard data you are trying to use cannot be used in this version of Customize+."));
 
-        RegisterPopup(Messages.ClipboardDataNotLongTerm, "Warning: clipboard data is not designed to be used as long-term way of storing your templates.\nCompatibility of copied data between different Customize+ versions is not guaranteed.", true, new Vector2(5, 10));
+        RegisterPopup(Messages.ClipboardDataNotLongTerm, Loc.T("Warning: clipboard data is not designed to be used as long-term way of storing your templates.\nCompatibility of copied data between different Customize+ versions is not guaranteed."), true, new Vector2(5, 10));
     }
 }

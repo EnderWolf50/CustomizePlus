@@ -130,10 +130,10 @@ public class BoneEditorPanel
             string characterText = null!;
 
             if (_templateFileSystemSelector.IncognitoMode)
-                characterText = "Previewing on: incognito active";
+                characterText = Loc.T("Previewing on: incognito active");
             else
-                characterText = _editorManager.Character.IsValid ? $"Previewing on: {(_editorManager.Character.Type == Penumbra.GameData.Enums.IdentifierType.Owned ?
-                _editorManager.Character.ToNameWithoutOwnerName() : _editorManager.Character.ToString())}" : "No valid character selected";
+                characterText = _editorManager.Character.IsValid ? Loc.F("Previewing on: {0}", _editorManager.Character.Type == Penumbra.GameData.Enums.IdentifierType.Owned ?
+                _editorManager.Character.ToNameWithoutOwnerName() : _editorManager.Character.ToString()) : Loc.T("No valid character selected");
 
             ImGuiUtil.PrintIcon(FontAwesomeIcon.User);
             ImGui.SameLine();
@@ -141,7 +141,7 @@ public class BoneEditorPanel
 
             ImGui.Separator();
 
-            var isShouldDraw = ImGui.CollapsingHeader("Change preview character");
+            var isShouldDraw = ImGui.CollapsingHeader(Loc.T("Change preview character"));
 
             if (isShouldDraw)
             {
@@ -157,21 +157,21 @@ public class BoneEditorPanel
 
                         var buttonWidth = new Vector2(165 * ImGuiHelpers.GlobalScale - ImGui.GetStyle().ItemSpacing.X / 2, 0);
 
-                        if (ImGuiUtil.DrawDisabledButton("Apply to player character", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetPlayer))
+                        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to player character"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetPlayer))
                             _editorManager.ChangeEditorCharacter(_actorAssignmentUi.PlayerIdentifier);
 
                         ImGui.SameLine();
 
-                        if (ImGuiUtil.DrawDisabledButton("Apply to retainer", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetRetainer))
+                        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to retainer"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetRetainer))
                             _editorManager.ChangeEditorCharacter(_actorAssignmentUi.RetainerIdentifier);
 
                         ImGui.SameLine();
 
-                        if (ImGuiUtil.DrawDisabledButton("Apply to mannequin", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetMannequin))
+                        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to mannequin"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetMannequin))
                             _editorManager.ChangeEditorCharacter(_actorAssignmentUi.MannequinIdentifier);
 
                         var currentPlayer = _gameObjectService.GetCurrentPlayerActorIdentifier().CreatePermanent();
-                        if (ImGuiUtil.DrawDisabledButton("Apply to current character", buttonWidth, string.Empty, !currentPlayer.IsValid))
+                        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to current character"), buttonWidth, string.Empty, !currentPlayer.IsValid))
                             _editorManager.ChangeEditorCharacter(currentPlayer);
 
                         ImGui.Separator();
@@ -180,11 +180,11 @@ public class BoneEditorPanel
                         ImGui.SameLine();
                         _actorAssignmentUi.DrawNpcInput(width.X / 2);
 
-                        if (ImGuiUtil.DrawDisabledButton("Apply to selected NPC", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetNpc))
+                        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to selected NPC"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetNpc))
                             _editorManager.ChangeEditorCharacter(_actorAssignmentUi.NpcIdentifier);
                     }
                     else
-                        ImGui.TextUnformatted("Incognito active");
+                        ImGui.TextUnformatted(Loc.T("Incognito active"));
                 }
             }
 
@@ -192,30 +192,30 @@ public class BoneEditorPanel
 
             using (var table = ImRaii.Table("BoneEditorMenu", 2))
             {
-                ImGui.TableSetupColumn("Attributes", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Space", ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn(Loc.T("Attributes"), ImGuiTableColumnFlags.WidthFixed);
+                ImGui.TableSetupColumn(Loc.T("Space"), ImGuiTableColumnFlags.WidthStretch);
 
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
 
                 var modeChanged = false;
-                if (ImGui.RadioButton("Position", _editingAttribute == BoneAttribute.Position))
+                if (ImGui.RadioButton(Loc.T("Position"), _editingAttribute == BoneAttribute.Position))
                 {
                     _editingAttribute = BoneAttribute.Position;
                     modeChanged = true;
                 }
-                CtrlHelper.AddHoverText($"May have unintended effects. Edit at your own risk!");
+                CtrlHelper.AddHoverText(Loc.T("May have unintended effects. Edit at your own risk!"));
 
                 ImGui.SameLine();
-                if (ImGui.RadioButton("Rotation", _editingAttribute == BoneAttribute.Rotation))
+                if (ImGui.RadioButton(Loc.T("Rotation"), _editingAttribute == BoneAttribute.Rotation))
                 {
                     _editingAttribute = BoneAttribute.Rotation;
                     modeChanged = true;
                 }
-                CtrlHelper.AddHoverText($"May have unintended effects. Edit at your own risk!");
+                CtrlHelper.AddHoverText(Loc.T("May have unintended effects. Edit at your own risk!"));
 
                 ImGui.SameLine();
-                if (ImGui.RadioButton("Scale", _editingAttribute == BoneAttribute.Scale))
+                if (ImGui.RadioButton(Loc.T("Scale"), _editingAttribute == BoneAttribute.Scale))
                 {
                     _editingAttribute = BoneAttribute.Scale;
                     modeChanged = true;
@@ -223,7 +223,7 @@ public class BoneEditorPanel
 
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
-                ImGui.InputTextWithHint("##BoneSearch", "Search bones...", ref _boneSearch, 64);
+                ImGui.InputTextWithHint("##BoneSearch", Loc.T("Search bones..."), ref _boneSearch, 64);
 
                 ImGui.SameLine();
                 ImGui.BeginDisabled(_undoStack.Count == 0);
@@ -237,7 +237,7 @@ public class BoneEditorPanel
                     RestoreState(state);
                 }
                 ImGui.EndDisabled();
-                CtrlHelper.AddHoverText("Undo");
+                CtrlHelper.AddHoverText(Loc.T("Undo"));
 
                 ImGui.SameLine();
                 ImGui.BeginDisabled(_redoStack.Count == 0);
@@ -251,7 +251,7 @@ public class BoneEditorPanel
                     RestoreState(state);
                 }
                 ImGui.EndDisabled();
-                CtrlHelper.AddHoverText("Redo");
+                CtrlHelper.AddHoverText(Loc.T("Redo"));
 
                 if (modeChanged)
                 {
@@ -262,32 +262,32 @@ public class BoneEditorPanel
                 using (var disabled = ImRaii.Disabled(!_isUnlocked))
                 {
                     ImGui.SameLine();
-                    if (CtrlHelper.Checkbox("Show Live Bones", ref _isShowLiveBones))
+                    if (CtrlHelper.Checkbox(Loc.T("Show Live Bones"), ref _isShowLiveBones))
                     {
                         _configuration.EditorConfiguration.ShowLiveBones = _isShowLiveBones;
                         _configuration.Save();
                     }
-                    CtrlHelper.AddHoverText($"If selected, present for editing all bones found in the game data,\nelse show only bones for which the profile already contains edits.");
+                    CtrlHelper.AddHoverText(Loc.T("If selected, present for editing all bones found in the game data,\nelse show only bones for which the profile already contains edits."));
 
                     ImGui.SameLine();
                     ImGui.BeginDisabled(!_isShowLiveBones);
-                    if (CtrlHelper.Checkbox("Mirror Mode", ref _isMirrorModeEnabled))
+                    if (CtrlHelper.Checkbox(Loc.T("Mirror Mode"), ref _isMirrorModeEnabled))
                     {
                         _configuration.EditorConfiguration.BoneMirroringEnabled = _isMirrorModeEnabled;
                         _configuration.Save();
                     }
-                    CtrlHelper.AddHoverText($"Bone changes will be reflected from left to right and vice versa");
+                    CtrlHelper.AddHoverText(Loc.T("Bone changes will be reflected from left to right and vice versa"));
                     ImGui.EndDisabled();
                 }
 
                 ImGui.TableNextColumn();
 
-                if (ImGui.SliderInt("##Precision", ref _precision, 0, 6, $"{_precision} Place{(_precision == 1 ? "" : "s")}"))
+                if (ImGui.SliderInt("##Precision", ref _precision, 0, 6, Loc.F(_precision == 1 ? "{0} Place" : "{0} Places", _precision)))
                 {
                     _configuration.EditorConfiguration.EditorValuesPrecision = _precision;
                     _configuration.Save();
                 }
-                CtrlHelper.AddHoverText("Level of precision to display while editing values");
+                CtrlHelper.AddHoverText(Loc.T("Level of precision to display while editing values"));
             }
 
             ImGui.Separator();
@@ -297,12 +297,12 @@ public class BoneEditorPanel
                 if (!table)
                     return;
 
-                var col1Label = _editingAttribute == BoneAttribute.Rotation ? "Roll" : "X";
-                var col2Label = _editingAttribute == BoneAttribute.Rotation ? "Pitch" : "Y";
-                var col3Label = _editingAttribute == BoneAttribute.Rotation ? "Yaw" : "Z";
-                var col4Label = _editingAttribute == BoneAttribute.Scale ? "All" : "N/A";
+                var col1Label = _editingAttribute == BoneAttribute.Rotation ? Loc.T("Roll") : "X";
+                var col2Label = _editingAttribute == BoneAttribute.Rotation ? Loc.T("Pitch") : "Y";
+                var col3Label = _editingAttribute == BoneAttribute.Rotation ? Loc.T("Yaw") : "Z";
+                var col4Label = _editingAttribute == BoneAttribute.Scale ? Loc.T("All") : Loc.T("N/A");
 
-                ImGui.TableSetupColumn("Bones", ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthFixed, 6 * CtrlHelper.IconButtonWidth);
+                ImGui.TableSetupColumn(Loc.T("Bones"), ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthFixed, 6 * CtrlHelper.IconButtonWidth);
 
                 ImGui.TableSetupColumn($"{col1Label}", ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthStretch);
                 ImGui.TableSetupColumn($"{col2Label}", ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthStretch);
@@ -310,7 +310,7 @@ public class BoneEditorPanel
                 ImGui.TableSetupColumn($"{col4Label}", ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthStretch);
                 ImGui.TableSetColumnEnabled(4, _editingAttribute == BoneAttribute.Scale);
 
-                ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.NoReorder | ImGuiTableColumnFlags.WidthStretch);
 
                 ImGui.TableHeadersRow();
 
@@ -358,7 +358,7 @@ public class BoneEditorPanel
                     ImGui.TableNextColumn();
                     CtrlHelper.ArrowToggle($"##{favoritesHeaderId}", ref expanded);
                     ImGui.SameLine();
-                    CtrlHelper.StaticLabel("Favorites");
+                    CtrlHelper.StaticLabel(Loc.T("Favorites"));
 
                     if (expanded)
                     {
@@ -455,7 +455,7 @@ public class BoneEditorPanel
                     {
                         using (var disabled = ImRaii.Disabled(!_isUnlocked))
                         {
-                            if (ImGui.MenuItem("Copy Group"))
+                            if (ImGui.MenuItem(Loc.T("Copy Group")))
                             {
                                 try
                                 {
@@ -475,7 +475,7 @@ public class BoneEditorPanel
                                 }
                             }
 
-                            if (ImGui.MenuItem("Import Group"))
+                            if (ImGui.MenuItem(Loc.T("Import Group")))
                             {
                                 var clipboardText = Clipboard.GetText();
                                 if (!string.IsNullOrEmpty(clipboardText))
@@ -532,7 +532,7 @@ public class BoneEditorPanel
             return;
 
         ImGui.SetCursorPos(new Vector2(ImGui.GetWindowWidth() / 4 - 40, ImGui.GetWindowHeight() / 4));
-        ImGuiUtil.TextWrapped("You have unsaved changes in current template, what would you like to do?");
+        ImGuiUtil.TextWrapped(Loc.T("You have unsaved changes in current template, what would you like to do?"));
 
         var buttonWidth = new Vector2(150 * ImGuiHelpers.GlobalScale, 0);
         var yPos = ImGui.GetWindowHeight() - 2 * ImGui.GetFrameHeight();
@@ -541,7 +541,7 @@ public class BoneEditorPanel
 
         var ExitedEditor = false;
 
-        if (ImGui.Button("Save", buttonWidth))
+        if (ImGui.Button(Loc.T("Save"), buttonWidth))
         {
             _editorManager.SaveChangesAndDisableEditor();
             ExitedEditor = true;
@@ -549,7 +549,7 @@ public class BoneEditorPanel
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Save as a copy", buttonWidth))
+        if (ImGui.Button(Loc.T("Save as a copy"), buttonWidth))
         {
             _editorManager.SaveChangesAndDisableEditor(true);
             ExitedEditor = true;
@@ -557,7 +557,7 @@ public class BoneEditorPanel
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Do not save", buttonWidth))
+        if (ImGui.Button(Loc.T("Do not save"), buttonWidth))
         {
             _editorManager.DisableEditor();
             ExitedEditor = true;
@@ -565,7 +565,7 @@ public class BoneEditorPanel
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Keep editing", buttonWidth))
+        if (ImGui.Button(Loc.T("Keep editing"), buttonWidth))
         {
             ImGui.CloseCurrentPopup();
         }
@@ -583,7 +583,7 @@ public class BoneEditorPanel
     {
         var output = ImGuiComponents.IconButton(bone.BoneCodeName, FontAwesomeIcon.Recycle);
         CtrlHelper.AddHoverText(
-            $"Reset '{BoneData.GetBoneDisplayName(bone.BoneCodeName)}' to default {_editingAttribute} values");
+            Loc.F("Reset '{0}' to default {1} values", BoneData.GetBoneDisplayName(bone.BoneCodeName), Loc.T(_editingAttribute.ToString())));
 
         if (output)
         {
@@ -599,7 +599,7 @@ public class BoneEditorPanel
     {
         var output = ImGuiComponents.IconButton(bone.BoneCodeName, FontAwesomeIcon.ArrowCircleLeft);
         CtrlHelper.AddHoverText(
-            $"Revert '{BoneData.GetBoneDisplayName(bone.BoneCodeName)}' to last saved {_editingAttribute} values");
+            Loc.F("Revert '{0}' to last saved {1} values", BoneData.GetBoneDisplayName(bone.BoneCodeName), Loc.T(_editingAttribute.ToString())));
 
         if (output)
         {
@@ -621,7 +621,7 @@ public class BoneEditorPanel
 
         var output = ImGuiComponents.IconButton(id, icon);
         CtrlHelper.AddHoverText(
-            $"Apply '{BoneData.GetBoneDisplayName(bone.BoneCodeName)}' transformations to its child bones");
+            Loc.F("Apply '{0}' transformations to its child bones", BoneData.GetBoneDisplayName(bone.BoneCodeName)));
 
         if (enabled)
             ImGui.PopStyleColor();
@@ -648,7 +648,7 @@ public class BoneEditorPanel
             ImGui.PopStyleColor();
 
         CtrlHelper.AddHoverText(
-            $"Toggle favorite on '{BoneData.GetBoneDisplayName(bone.BoneCodeName)}' bone");
+            Loc.F("Toggle favorite on '{0}' bone", BoneData.GetBoneDisplayName(bone.BoneCodeName)));
 
         if (output)
         {
@@ -858,16 +858,16 @@ public class BoneEditorPanel
             ImGui.PushStyleColor(ImGuiCol.Text, Constants.Colors.Warning);
             ImGuiUtil.PrintIcon(FontAwesomeIcon.Wrench);
             ImGui.PopStyleColor();
-            CtrlHelper.AddHoverText("This is a bone from modded skeleton." +
-                "\r\nIMPORTANT: The Customize+ team does not provide support for issues related to these bones." +
-                "\r\nThese bones need special clothing and body mods designed specifically for them." +
-                "\r\nEven if they are intended for these bones, not all clothing mods will support every bone." +
-                "\r\nIf you experience issues, try performing the same actions using posing tools.");
+            CtrlHelper.AddHoverText(Loc.T("This is a bone from modded skeleton.") +
+                Loc.T("\r\nIMPORTANT: The Customize+ team does not provide support for issues related to these bones.") +
+                Loc.T("\r\nThese bones need special clothing and body mods designed specifically for them.") +
+                Loc.T("\r\nEven if they are intended for these bones, not all clothing mods will support every bone.") +
+                Loc.T("\r\nIf you experience issues, try performing the same actions using posing tools."));
             ImGui.SameLine();
         }
 
         CtrlHelper.StaticLabel(!isFavorite ? displayName : $"{displayName} ({boneFamily})", CtrlHelper.TextAlignment.Left,
-            BoneData.IsIVCSCompatibleBone(codename) ? $"(IVCS Compatible) {codename}" : codename);
+            BoneData.IsIVCSCompatibleBone(codename) ? Loc.F("(IVCS Compatible) {0}", codename) : codename);
 
         if (valueChanged)
         {
@@ -939,7 +939,7 @@ public class BoneEditorPanel
                 ImGui.PushStyleColor(ImGuiCol.Text, Constants.Colors.Active);
 
             CtrlHelper.AddHoverText(
-                $"Link '{BoneData.GetBoneDisplayName(codename)}' child bone scaling to parent scaling");
+                Loc.F("Link '{0}' child bone scaling to parent scaling", BoneData.GetBoneDisplayName(codename)));
 
             if (!isChildScaleIndependent)
                 ImGui.PopStyleColor();
@@ -1072,7 +1072,7 @@ public class BoneEditorPanel
         }
 
         ImGui.TableNextColumn();
-        CtrlHelper.StaticLabel($"{displayName} - Child Bones", CtrlHelper.TextAlignment.Left, "Scale applied to child bones");
+        CtrlHelper.StaticLabel(Loc.F("{0} - Child Bones", displayName), CtrlHelper.TextAlignment.Left, Loc.T("Scale applied to child bones"));
 
         if (childScaleChanged)
         {

@@ -47,7 +47,7 @@ public class ConfigurationMigrator
         //We no longer support migrations of any versions < 4
         if (configVersion < 4)
         {
-            _messageService.NotificationMessage("Unsupported version of Customize+ configuration data detected. Check FAQ over at https://github.com/Aether-Tools/CustomizePlus for information.", NotificationType.Error);
+            _messageService.NotificationMessage(Loc.T("Unsupported version of Customize+ configuration data detected. Check FAQ over at https://github.com/Aether-Tools/CustomizePlus for information."), NotificationType.Error);
             return;
         }
 

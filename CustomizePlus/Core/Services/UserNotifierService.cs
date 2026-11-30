@@ -41,7 +41,7 @@ public class UserNotifierService : IDisposable
     private void NotifyUser(bool displayOptionalMessages = false)
     {
         if (VersionHelper.IsTesting)
-            _chatService.PrintInChat($"You are running testing version of Customize+! Some features like integration with other plugins might not function correctly.",
+            _chatService.PrintInChat(Loc.T("You are running testing version of Customize+! Some features like integration with other plugins might not function correctly."),
                 ChatService.ChatMessageColor.Warning);
     }
 }

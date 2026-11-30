@@ -288,7 +288,7 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
 
     private void NewButton(Vector2 size)
     {
-        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, "Create a new template with default configuration.", false,
+        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, Loc.T("Create a new template with default configuration."), false,
                 true))
             return;
 
@@ -303,7 +303,7 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
 
     private void ClipboardImportButton(Vector2 size)
     {
-        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clipboard.ToIconString(), size, "Try to import a template from your clipboard.", false,
+        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clipboard.ToIconString(), size, Loc.T("Try to import a template from your clipboard."), false,
                 true))
             return;
 
@@ -320,13 +320,13 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
         }
         catch
         {
-            _messageService.NotificationMessage("Could not import data from clipboard.", NotificationType.Error, false);
+            _messageService.NotificationMessage(Loc.T("Could not import data from clipboard."), NotificationType.Error, false);
         }
     }
 
     private void AnamnesisImportButton(Vector2 size)
     {
-        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, "Import a template from anamnesis pose file (scaling only)", false,
+        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, Loc.T("Import a template from anamnesis pose file (scaling only)"), false,
                 true))
             return;
 
@@ -336,7 +336,7 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
             return;
         }
 
-        _importFilePicker.OpenFileDialog("Import Pose File", ".pose", (isSuccess, path) =>
+        _importFilePicker.OpenFileDialog(Loc.T("Import Pose File"), ".pose", (isSuccess, path) =>
         {
             if (isSuccess)
             {
@@ -349,7 +349,7 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
                 {
                     if (bones.Count == 0)
                     {
-                        _messageService.NotificationMessage("Selected anamnesis pose file doesn't contain any scaled bones", NotificationType.Error);
+                        _messageService.NotificationMessage(Loc.T("Selected anamnesis pose file doesn't contain any scaled bones"), NotificationType.Error);
                         return;
                     }
 
@@ -358,7 +358,7 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
                 else
                 {
                     _messageService.NotificationMessage(
-                        $"Error parsing anamnesis pose file at '{path}'", NotificationType.Error);
+                        Loc.F("Error parsing anamnesis pose file at '{0}'", path), NotificationType.Error);
                 }
             }
             else
@@ -376,8 +376,8 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
     private void CloneButton(Vector2 size)
     {
         var tt = SelectedLeaf == null
-            ? "No template selected."
-            : "Clone the currently selected template to a duplicate";
+            ? Loc.T("No template selected.")
+            : Loc.T("Clone the currently selected template to a duplicate");
         if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clone.ToIconString(), size, tt, SelectedLeaf == null, true))
             return;
 
@@ -411,8 +411,8 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
 
     private void SetFilterTooltip()
     {
-        FilterTooltip = "Filter templates for those where their full paths or names contain the given substring.\n"
-          + "Enter n:[string] to filter only for template names and no paths.";
+        FilterTooltip = Loc.T("Filter templates for those where their full paths or names contain the given substring.\n")
+          + Loc.T("Enter n:[string] to filter only for template names and no paths.");
     }
 
     /// <summary> Appropriately identify and set the string filter and its type. </summary>

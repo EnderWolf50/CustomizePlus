@@ -179,7 +179,7 @@ public class ProfileFileSystemSelector : FileSystemSelector<Profile, ProfileStat
 
     private void NewButton(Vector2 size)
     {
-        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, "Create a new profile with default configuration.", false,
+        if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, Loc.T("Create a new profile with default configuration."), false,
                 true))
             return;
 
@@ -189,8 +189,8 @@ public class ProfileFileSystemSelector : FileSystemSelector<Profile, ProfileStat
     private void CloneButton(Vector2 size)
     {
         var tt = SelectedLeaf == null
-            ? "No profile selected."
-            : "Clone the currently selected profile to a duplicate";
+            ? Loc.T("No profile selected.")
+            : Loc.T("Clone the currently selected profile to a duplicate");
         if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clone.ToIconString(), size, tt, SelectedLeaf == null, true))
             return;
 
@@ -209,8 +209,8 @@ public class ProfileFileSystemSelector : FileSystemSelector<Profile, ProfileStat
 
     private void SetFilterTooltip()
     {
-        FilterTooltip = "Filter profiles for those where their full paths or names contain the given substring.\n"
-          + "Enter n:[string] to filter only for profile names and no paths.";
+        FilterTooltip = Loc.T("Filter profiles for those where their full paths or names contain the given substring.\n")
+          + Loc.T("Enter n:[string] to filter only for profile names and no paths.");
     }
 
     /// <summary> Appropriately identify and set the string filter and its type. </summary>

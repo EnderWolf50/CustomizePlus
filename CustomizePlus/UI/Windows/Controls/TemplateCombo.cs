@@ -83,7 +83,7 @@ public abstract class TemplateComboBase : FilterComboCache<Tuple<Template, strin
             CurrentSelection = Items[CurrentSelectionIdx];
         }
 
-        var name = label ?? "Select Template Here...";
+        var name = label ?? Loc.T("Select Template Here...");
         var ret = Draw("##template", name, string.Empty, width, ImGui.GetTextLineHeightWithSpacing())
          && CurrentSelection != null;
 

@@ -47,48 +47,48 @@ public class PluginStateBlock
         if(_hookingService.RenderHookFailed || _hookingService.MovementHookFailed)
         {
             severity = PluginStateSeverity.Error;
-            message = "Detected failure in game hooks. Customize+ disabled.";
+            message = Loc.T("Detected failure in game hooks. Customize+ disabled.");
         }
         else if (!_configuration.PluginEnabled)
         {
             severity = PluginStateSeverity.Warning;
-            message = "Plugin is disabled, template bone editing is not available.";
+            message = Loc.T("Plugin is disabled, template bone editing is not available.");
         }
         else if (_boneEditorPanel.IsEditorActive)
         {
             if (!_boneEditorPanel.IsCharacterFound)
             {
                 severity = PluginStateSeverity.Error;
-                message = $"Selected preview character was not found.";
+                message = Loc.T("Selected preview character was not found.");
             }
             else
             {
                 if (_boneEditorPanel.HasChanges)
                     severity = PluginStateSeverity.Warning;
 
-                message = $"Editor is active.{(_boneEditorPanel.HasChanges ? " You have unsaved changes, finish template bone editing to open save/revert dialog." : "")}";
+                message = Loc.F("Editor is active.{0}", _boneEditorPanel.HasChanges ? Loc.T(" You have unsaved changes, finish template bone editing to open save/revert dialog.") : "");
             }
         }
         else if (_gameStateService.GameInPosingMode())
         {
             severity = PluginStateSeverity.Warning;
-            message = "GPose active. Compatibility with posing tools is limited.";
+            message = Loc.T("GPose active. Compatibility with posing tools is limited.");
         }
         else if (_ipcService.IPCFailed) //this is a low priority error
         {
             severity = PluginStateSeverity.Error;
-            message = "Detected failure in IPC. Integrations with other plugins will not function.";
+            message = Loc.T("Detected failure in IPC. Integrations with other plugins will not function.");
         }
         else if (_pcpService.IsEnabled && !_pcpService.IsPenumbraAvailable)
         {
             severity = PluginStateSeverity.Error;
-            message = "Unable to connect to Penumbra. PCP integration will not function.";
+            message = Loc.T("Unable to connect to Penumbra. PCP integration will not function.");
         }
         else if (VersionHelper.IsTesting)
         {
             severity = PluginStateSeverity.Warning;
-            message = "You are running testing version of Customize+, hover for more information.";
-            hoverInfo = "This is a testing build of Customize+. Some features like integration with other plugins might not function correctly.";
+            message = Loc.T("You are running testing version of Customize+, hover for more information.");
+            hoverInfo = Loc.T("This is a testing build of Customize+. Some features like integration with other plugins might not function correctly.");
         }
 
         if (message != null)

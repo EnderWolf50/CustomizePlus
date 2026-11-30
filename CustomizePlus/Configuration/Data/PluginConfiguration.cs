@@ -174,8 +174,8 @@ public class PluginConfiguration : IPluginConfiguration, ISavable
         catch (Exception ex)
         {
             _messageService.NotificationMessage(ex,
-                "Error reading configuration, reverting to default.\nYou may be able to restore your configuration using the rolling backups in the XIVLauncher/backups/CustomizePlus directory.",
-                "Error reading configuration", NotificationType.Error);
+                Loc.T("Error reading configuration, reverting to default.\nYou may be able to restore your configuration using the rolling backups in the XIVLauncher/backups/CustomizePlus directory."),
+                Loc.T("Error reading configuration"), NotificationType.Error);
         }
 
         migrator.Migrate(this);

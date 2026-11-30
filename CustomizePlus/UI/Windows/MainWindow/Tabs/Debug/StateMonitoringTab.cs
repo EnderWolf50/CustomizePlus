@@ -39,22 +39,22 @@ public class StateMonitoringTab
 
     public void Draw()
     {
-        var showProfiles = ImGui.CollapsingHeader($"Profiles ({_profileManager.Profiles.Count})###profiles_header");
+        var showProfiles = ImGui.CollapsingHeader(Loc.F("Profiles ({0})", _profileManager.Profiles.Count) + "###profiles_header");
 
         if (showProfiles)
             DrawProfiles();
 
-        var showTemplates = ImGui.CollapsingHeader($"Templates ({_templateManager.Templates.Count})###templates_header");
+        var showTemplates = ImGui.CollapsingHeader(Loc.F("Templates ({0})", _templateManager.Templates.Count) + "###templates_header");
 
         if (showTemplates)
             DrawTemplates();
 
-        var showArmatures = ImGui.CollapsingHeader($"Armatures ({_armatureManager.Armatures.Count})###armatures_header");
+        var showArmatures = ImGui.CollapsingHeader(Loc.F("Armatures ({0})", _armatureManager.Armatures.Count) + "###armatures_header");
 
         if (showArmatures)
             DrawArmatures();
 
-        var showObjectManager = ImGui.CollapsingHeader($"Object manager ({_objectManager.Count})###objectmanager_header");
+        var showObjectManager = ImGui.CollapsingHeader(Loc.F("Object manager ({0})", _objectManager.Count) + "###objectmanager_header");
 
         if (showObjectManager)
             DrawObjectManager();
@@ -94,35 +94,35 @@ public class StateMonitoringTab
     {
         foreach (var kvPair in _objectManager)
         {
-            var show = ImGui.CollapsingHeader($"{kvPair.Key} ({kvPair.Value.Objects.Count} objects [{kvPair.Value.Objects.Count(x => x.IsRenderedByGame())} rendered])###object-{kvPair.Key}");
+            var show = ImGui.CollapsingHeader(Loc.F("{0} ({1} objects [{2} rendered])", kvPair.Key, kvPair.Value.Objects.Count, kvPair.Value.Objects.Count(x => x.IsRenderedByGame())) + $"###object-{kvPair.Key}");
 
             if (!show)
                 continue;
 
             ImGui.Text($"ActorIdentifier");
-            ImGui.Text($"PlayerName: {kvPair.Key.PlayerName.ToString()}");
-            ImGui.Text($"HomeWorld: {kvPair.Key.HomeWorld}");
-            ImGui.Text($"Retainer: {kvPair.Key.Retainer}");
-            ImGui.Text($"Kind: {kvPair.Key.Kind}");
-            ImGui.Text($"Data id: {kvPair.Key.DataId}");
-            ImGui.Text($"Index: {kvPair.Key.Index.Index}");
-            ImGui.Text($"Type: {kvPair.Key.Type}");
-            ImGui.Text($"Special: {kvPair.Key.Special.ToString()}");
-            ImGui.Text($"ToName: {kvPair.Key.ToName()}");
-            ImGui.Text($"ToNameWithoutOwnerName: {kvPair.Key.ToNameWithoutOwnerName()}");
+            ImGui.Text(Loc.F("PlayerName: {0}", kvPair.Key.PlayerName.ToString()));
+            ImGui.Text(Loc.F("HomeWorld: {0}", kvPair.Key.HomeWorld));
+            ImGui.Text(Loc.F("Retainer: {0}", kvPair.Key.Retainer));
+            ImGui.Text(Loc.F("Kind: {0}", kvPair.Key.Kind));
+            ImGui.Text(Loc.F("Data id: {0}", kvPair.Key.DataId));
+            ImGui.Text(Loc.F("Index: {0}", kvPair.Key.Index.Index));
+            ImGui.Text(Loc.F("Type: {0}", kvPair.Key.Type));
+            ImGui.Text(Loc.F("Special: {0}", kvPair.Key.Special.ToString()));
+            ImGui.Text(Loc.F("ToName: {0}", kvPair.Key.ToName()));
+            ImGui.Text(Loc.F("ToNameWithoutOwnerName: {0}", kvPair.Key.ToNameWithoutOwnerName()));
             (var actorIdentifier, var specialResult) = _gameObjectService.GetTrueActorForSpecialTypeActor(kvPair.Key);
-            ImGui.Text($"True actor: {actorIdentifier.ToName()} ({specialResult})");
+            ImGui.Text(Loc.F("True actor: {0} ({1})", actorIdentifier.ToName(), specialResult));
 
             ImGui.Spacing();
             ImGui.Spacing();
 
-            ImGui.Text($"Objects");
-            ImGui.Text($"Valid: {kvPair.Value.Valid}");
-            ImGui.Text($"Label: {kvPair.Value.Label}");
-            ImGui.Text($"Count: {kvPair.Value.Objects.Count}");
+            ImGui.Text(Loc.T("Objects"));
+            ImGui.Text(Loc.F("Valid: {0}", kvPair.Value.Valid));
+            ImGui.Text(Loc.F("Label: {0}", kvPair.Value.Label));
+            ImGui.Text(Loc.F("Count: {0}", kvPair.Value.Objects.Count));
             foreach (var item in kvPair.Value.Objects)
             {
-                ImGui.Text($"[{item.Index}] - {item}, valid: {item.Valid}, rendered: {item.IsRenderedByGame()}");
+                ImGui.Text(Loc.F("[{0}] - {1}, valid: {2}, rendered: {3}", item.Index, item, item.Valid, item.IsRenderedByGame()));
             }
 
             ImGui.Spacing();
@@ -140,21 +140,21 @@ public class StateMonitoringTab
         //characterName = characterName.Incognify();
 #endif
 
-        var show = ImGui.CollapsingHeader($"[{(profile.Enabled ? "E" : "D")}] [P:{profile.Priority}] {name} on {characterName} [{profile.ProfileType}] [{profile.UniqueId}]###{prefix}-profile-{profile.UniqueId}");
+        var show = ImGui.CollapsingHeader(Loc.F("[{0}] [P:{1}] {2} on {3} [{4}] [{5}]", profile.Enabled ? "E" : "D", profile.Priority, name, characterName, profile.ProfileType, profile.UniqueId) + $"###{prefix}-profile-{profile.UniqueId}");
 
         if (!show)
             return;
 
-        ImGui.Text($"ID: {profile.UniqueId}");
-        ImGui.Text($"Enabled: {(profile.Enabled ? "Enabled" : "Disabled")}");
-        ImGui.Text($"State : {(profile.IsTemporary ? "Temporary" : "Permanent")}");
-        var showTemplates = ImGui.CollapsingHeader($"Templates###{prefix}-profile-{profile.UniqueId}-templates");
+        ImGui.Text(Loc.F("ID: {0}", profile.UniqueId));
+        ImGui.Text(Loc.F("Enabled: {0}", profile.Enabled ? Loc.T("Enabled") : Loc.T("Disabled")));
+        ImGui.Text(Loc.F("State : {0}", profile.IsTemporary ? Loc.T("Temporary") : Loc.T("Permanent")));
+        var showTemplates = ImGui.CollapsingHeader(Loc.T("Templates") + $"###{prefix}-profile-{profile.UniqueId}-templates");
 
         if (showTemplates)
         {
             foreach (var template in profile.Templates)
             {
-                DrawSingleTemplate($"profile-{profile.UniqueId}", template, profile.DisabledTemplates.Contains(template.UniqueId) ? " [Disabled]" : null);
+                DrawSingleTemplate($"profile-{profile.UniqueId}", template, profile.DisabledTemplates.Contains(template.UniqueId) ? Loc.T(" [Disabled]") : null);
             }
         }
 
@@ -162,7 +162,7 @@ public class StateMonitoringTab
             foreach (var armature in profile.Armatures)
                 DrawSingleArmature($"profile-{profile.UniqueId}", armature);
         else
-            ImGui.Text("No armatures");
+            ImGui.Text(Loc.T("No armatures"));
     }
 
     private void DrawSingleTemplate(string prefix, Template template, string? additionalText = null)
@@ -178,40 +178,40 @@ public class StateMonitoringTab
         if (!show)
             return;
 
-        ImGui.Text($"ID: {template.UniqueId}");
+        ImGui.Text(Loc.F("ID: {0}", template.UniqueId));
 
-        ImGui.Text($"Bones:");
+        ImGui.Text(Loc.T("Bones:"));
         foreach (var kvPair in template.Bones)
         {
 #if !INCOGNIFY_STRINGS
-            ImGui.Text($"{kvPair.Key}: p: {kvPair.Value.Translation} | r: {kvPair.Value.Rotation} | s: {kvPair.Value.Scaling} | cs: {kvPair.Value.ChildScaling}{(!kvPair.Value.ChildScalingIndependent ? " (link)" : "")}");
+            ImGui.Text(Loc.F("{0}: p: {1} | r: {2} | s: {3} | cs: {4}{5}", kvPair.Key, kvPair.Value.Translation, kvPair.Value.Rotation, kvPair.Value.Scaling, kvPair.Value.ChildScaling, !kvPair.Value.ChildScalingIndependent ? Loc.T(" (link)") : ""));
 #else
-            ImGui.Text($"{BoneData.GetBoneDisplayName(kvPair.Key)} ({kvPair.Key}): p: {(kvPair.Value.Translation.IsApproximately(Vector3.Zero) ? "Approx. not changed" : "Changed")} | r: {(kvPair.Value.Rotation.IsApproximately(Vector3.Zero) ? "Approx. not changed" : "Changed")} | s: {(kvPair.Value.Scaling.IsApproximately(Vector3.One) ? "Not changed" : "Changed")} | cs: {(!kvPair.Value.ChildScalingIndependent ? "Link" : (kvPair.Value.ChildScaling.IsApproximately(Vector3.One) ? "Not changed" : "Changed"))}");
+            ImGui.Text(Loc.F("{0} ({1}): p: {2} | r: {3} | s: {4} | cs: {5}", BoneData.GetBoneDisplayName(kvPair.Key), kvPair.Key, kvPair.Value.Translation.IsApproximately(Vector3.Zero) ? Loc.T("Approx. not changed") : Loc.T("Changed"), kvPair.Value.Rotation.IsApproximately(Vector3.Zero) ? Loc.T("Approx. not changed") : Loc.T("Changed"), kvPair.Value.Scaling.IsApproximately(Vector3.One) ? Loc.T("Not changed") : Loc.T("Changed"), !kvPair.Value.ChildScalingIndependent ? Loc.T("Link") : (kvPair.Value.ChildScaling.IsApproximately(Vector3.One) ? Loc.T("Not changed") : Loc.T("Changed"))));
 #endif
         }
     }
 
     private void DrawSingleArmature(string prefix, Armature armature)
     {
-        var show = ImGui.CollapsingHeader($"{armature} [{(armature.IsBuilt ? "Built" : "Not built")}, {(armature.IsVisible ? "Visible" : "Not visible")}]###{prefix}-armature-{armature.GetHashCode()}");
+        var show = ImGui.CollapsingHeader($"{armature} [{(armature.IsBuilt ? Loc.T("Built") : Loc.T("Not built"))}, {(armature.IsVisible ? Loc.T("Visible") : Loc.T("Not visible"))}]###{prefix}-armature-{armature.GetHashCode()}");
 
         if (!show)
             return;
 
         if (armature.IsBuilt)
         {
-            ImGui.Text($"Total bones: {armature.TotalBoneCount}");
-            ImGui.Text($"Partial skeletons: {armature.PartialSkeletonCount}");
-            ImGui.Text($"Root bone: {armature.MainRootBone}");
+            ImGui.Text(Loc.F("Total bones: {0}", armature.TotalBoneCount));
+            ImGui.Text(Loc.F("Partial skeletons: {0}", armature.PartialSkeletonCount));
+            ImGui.Text(Loc.F("Root bone: {0}", armature.MainRootBone));
         }
 
-        ImGui.Text($"Profile: {armature.Profile.Name.Text.Incognify()} ({armature.Profile.UniqueId})");
-        ImGui.Text($"Actor: {armature.ActorIdentifier.IncognitoDebug()}");
-        ImGui.Text($"Last seen: {armature.LastSeen} (UTC)");
+        ImGui.Text(Loc.F("Profile: {0} ({1})", armature.Profile.Name.Text.Incognify(), armature.Profile.UniqueId));
+        ImGui.Text(Loc.F("Actor: {0}", armature.ActorIdentifier.IncognitoDebug()));
+        ImGui.Text(Loc.F("Last seen: {0} (UTC)", armature.LastSeen));
         //ImGui.Text("Profile:");
         //DrawSingleProfile($"armature-{armature.GetHashCode()}", armature.Profile);
 
-        var bindingsShow = ImGui.CollapsingHeader($"Bone template bindings ({armature.BoneTemplateBinding.Count})###{prefix}-armature-{armature.GetHashCode()}-bindings");
+        var bindingsShow = ImGui.CollapsingHeader(Loc.F("Bone template bindings ({0})", armature.BoneTemplateBinding.Count) + $"###{prefix}-armature-{armature.GetHashCode()}-bindings");
 
         if (bindingsShow)
         {
@@ -221,13 +221,13 @@ public class StateMonitoringTab
             }
         }
 
-        var bonesShow = ImGui.CollapsingHeader($"Armature bones###{prefix}-armature-{armature.GetHashCode()}-bones");
+        var bonesShow = ImGui.CollapsingHeader(Loc.T("Armature bones") + $"###{prefix}-armature-{armature.GetHashCode()}-bones");
 
         if (!bonesShow)
             return;
 
         var bones = armature.GetAllBones().ToList();
-        ImGui.Text($"{bones.Count} bones");
+        ImGui.Text(Loc.F("{0} bones", bones.Count));
 
         foreach (var bone in bones)
         {

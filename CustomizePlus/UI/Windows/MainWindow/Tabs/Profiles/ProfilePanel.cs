@@ -44,7 +44,7 @@ public class ProfilePanel
     private int _dragIndex = -1;
 
     private string SelectionName
-        => _selector.Selected == null ? "No Selection" : _selector.IncognitoMode ? _selector.Selected.Incognito : _selector.Selected.Name.Text;
+        => _selector.Selected == null ? Loc.T("No Selection") : _selector.IncognitoMode ? _selector.Selected.Incognito : _selector.Selected.Name.Text;
 
     public ProfilePanel(
         ProfileFileSystemSelector selector,
@@ -86,13 +86,13 @@ public class ProfilePanel
             : _selector.Selected.IsWriteProtected
                 ? new HeaderDrawer.Button
                 {
-                    Description = "Make this profile editable.",
+                    Description = Loc.T("Make this profile editable."),
                     Icon = FontAwesomeIcon.Lock,
                     OnClick = () => _manager.SetWriteProtection(_selector.Selected!, false)
                 }
                 : new HeaderDrawer.Button
                 {
-                    Description = "Write-protect this profile.",
+                    Description = Loc.T("Write-protect this profile."),
                     Icon = FontAwesomeIcon.LockOpen,
                     OnClick = () => _manager.SetWriteProtection(_selector.Selected!, true)
                 };
@@ -113,7 +113,7 @@ public class ProfilePanel
         var sizeFolders = availableSizePercent * 65;
 
         ImGui.NewLine();
-        ImGui.TextUnformatted("Currently Selected Profiles");
+        ImGui.TextUnformatted(Loc.T("Currently Selected Profiles"));
         ImGui.Separator();
         using var table = ImRaii.Table("profile", 3, ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("btn", ImGuiTableColumnFlags.WidthFixed, sizeType);
@@ -127,7 +127,7 @@ public class ProfilePanel
             using var id = ImRaii.PushId(i++);
             ImGui.TableNextColumn();
             var icon = (path is ProfileFileSystem.Leaf ? FontAwesomeIcon.FileCircleMinus : FontAwesomeIcon.FolderMinus).ToIconString();
-            if (ImGuiUtil.DrawDisabledButton(icon, new Vector2(sizeType), "Remove from selection.", false, true))
+            if (ImGuiUtil.DrawDisabledButton(icon, new Vector2(sizeType), Loc.T("Remove from selection."), false, true))
                 _selector.RemovePathFromMultiSelection(path);
 
             ImGui.TableNextColumn();
@@ -136,7 +136,7 @@ public class ProfilePanel
 
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(_selector.IncognitoMode ? "Incognito is active" : fullName);
+            ImGui.TextUnformatted(_selector.IncognitoMode ? Loc.T("Incognito is active") : fullName);
         }
     }
 
@@ -156,7 +156,7 @@ public class ProfilePanel
 
             ImGui.Separator();
 
-            var isShouldDraw = ImGui.CollapsingHeader("Add character");
+            var isShouldDraw = ImGui.CollapsingHeader(Loc.T("Add character"));
 
             if (isShouldDraw)
                 DrawAddCharactersArea();
@@ -182,8 +182,8 @@ public class ProfilePanel
             {
                 if (ImGui.Checkbox("##Enabled", ref enabled))
                     _manager.SetEnabled(_selector.Selected!, enabled);
-                ImGuiUtil.LabeledHelpMarker("Enabled",
-                    "Whether the templates in this profile should be applied at all.");
+                ImGuiUtil.LabeledHelpMarker(Loc.T("Enabled"),
+                    Loc.T("Whether the templates in this profile should be applied at all."));
             }
         }
     }
@@ -197,7 +197,7 @@ public class ProfilePanel
                 ImGui.TableSetupColumn("BasicCol1", ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("lorem ipsum dolor").X);
                 ImGui.TableSetupColumn("BasicCol2", ImGuiTableColumnFlags.WidthStretch);
 
-                ImGuiUtil.DrawFrameColumn("Profile Name");
+                ImGuiUtil.DrawFrameColumn(Loc.T("Profile Name"));
                 ImGui.TableNextColumn();
                 var width = new Vector2(ImGui.GetContentRegionAvail().X, 0);
                 var name = _newName ?? _selector.Selected!.Name;
@@ -223,7 +223,7 @@ public class ProfilePanel
 
                 ImGui.TableNextRow();
 
-                ImGuiUtil.DrawFrameColumn("Priority");
+                ImGuiUtil.DrawFrameColumn(Loc.T("Priority"));
                 ImGui.TableNextColumn();
 
                 var priority = _newPriority ?? _selector.Selected!.Priority;
@@ -242,8 +242,8 @@ public class ProfilePanel
                     _changedProfile = null;
                 }
 
-                ImGuiComponents.HelpMarker("Profiles with a higher number here take precedence before profiles with a lower number.\n" +
-                    "That means if two or more profiles affect same character, profile with higher priority will be applied to that character.");
+                ImGuiComponents.HelpMarker(Loc.T("Profiles with a higher number here take precedence before profiles with a lower number.\n") +
+                    Loc.T("That means if two or more profiles affect same character, profile with higher priority will be applied to that character."));
             }
         }
     }
@@ -265,21 +265,21 @@ public class ProfilePanel
 
                 var buttonWidth = new Vector2(165 * ImGuiHelpers.GlobalScale - ImGui.GetStyle().ItemSpacing.X / 2, 0);
 
-                if (ImGuiUtil.DrawDisabledButton("Apply to player character", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetPlayer))
+                if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to player character"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetPlayer))
                     _manager.AddCharacter(_selector.Selected!, _actorAssignmentUi.PlayerIdentifier);
 
                 ImGui.SameLine();
 
-                if (ImGuiUtil.DrawDisabledButton("Apply to retainer", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetRetainer))
+                if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to retainer"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetRetainer))
                     _manager.AddCharacter(_selector.Selected!, _actorAssignmentUi.RetainerIdentifier);
 
                 ImGui.SameLine();
 
-                if (ImGuiUtil.DrawDisabledButton("Apply to mannequin", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetMannequin))
+                if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to mannequin"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetMannequin))
                     _manager.AddCharacter(_selector.Selected!, _actorAssignmentUi.MannequinIdentifier);
 
                 var currentPlayer = _actorManager.GetCurrentPlayer().CreatePermanent();
-                if (ImGuiUtil.DrawDisabledButton("Apply to current character", buttonWidth, string.Empty, !currentPlayer.IsValid))
+                if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to current character"), buttonWidth, string.Empty, !currentPlayer.IsValid))
                     _manager.AddCharacter(_selector.Selected!, currentPlayer);
 
                 ImGui.Separator();
@@ -288,7 +288,7 @@ public class ProfilePanel
                 ImGui.SameLine();
                 _actorAssignmentUi.DrawNpcInput(width.X / 2);
 
-                if (ImGuiUtil.DrawDisabledButton("Apply to selected NPC", buttonWidth, string.Empty, !_actorAssignmentUi.CanSetNpc))
+                if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply to selected NPC"), buttonWidth, string.Empty, !_actorAssignmentUi.CanSetNpc))
                     _manager.AddCharacter(_selector.Selected!, _actorAssignmentUi.NpcIdentifier);
             }
         }
@@ -302,8 +302,8 @@ public class ProfilePanel
         {
             if (ImGui.Checkbox("##DefaultLocalPlayerProfile", ref isDefaultLP))
                 _manager.SetDefaultLocalPlayerProfile(isDefaultLP ? _selector.Selected! : null);
-            ImGuiUtil.LabeledHelpMarker("Apply to any character you are logged in with",
-                "Whether the templates in this profile should be applied to any character you are currently logged in with.\r\nTakes priority over the next option for said character.\r\nThis setting cannot be applied to multiple profiles.");
+            ImGuiUtil.LabeledHelpMarker(Loc.T("Apply to any character you are logged in with"),
+                Loc.T("Whether the templates in this profile should be applied to any character you are currently logged in with.\r\nTakes priority over the next option for said character.\r\nThis setting cannot be applied to multiple profiles."));
         }
         if (isDefaultLPOrCurrentProfilesEnabled)
         {
@@ -311,7 +311,7 @@ public class ProfilePanel
             ImGui.PushStyleColor(ImGuiCol.Text, Constants.Colors.Warning);
             ImGuiUtil.PrintIcon(FontAwesomeIcon.ExclamationTriangle);
             ImGui.PopStyleColor();
-            ImGuiUtil.HoverTooltip("Can only be changed when both currently selected and profile where this checkbox is checked are disabled.");
+            ImGuiUtil.HoverTooltip(Loc.T("Can only be changed when both currently selected and profile where this checkbox is checked are disabled."));
         }
 
         ImGui.SameLine();
@@ -325,8 +325,8 @@ public class ProfilePanel
         {
             if (ImGui.Checkbox("##DefaultProfile", ref isDefault))
                 _manager.SetDefaultProfile(isDefault ? _selector.Selected! : null);
-            ImGuiUtil.LabeledHelpMarker("Apply to all players and retainers",
-                "Whether the templates in this profile are applied to all players and retainers without a specific profile.\r\nThis setting cannot be applied to multiple profiles.");
+            ImGuiUtil.LabeledHelpMarker(Loc.T("Apply to all players and retainers"),
+                Loc.T("Whether the templates in this profile are applied to all players and retainers without a specific profile.\r\nThis setting cannot be applied to multiple profiles."));
         }
         if (isDefaultOrCurrentProfilesEnabled)
         {
@@ -334,7 +334,7 @@ public class ProfilePanel
             ImGui.PushStyleColor(ImGuiCol.Text, Constants.Colors.Warning);
             ImGuiUtil.PrintIcon(FontAwesomeIcon.ExclamationTriangle);
             ImGui.PopStyleColor();
-            ImGuiUtil.HoverTooltip("Can only be changed when both currently selected and profile where this checkbox is checked are disabled.");
+            ImGuiUtil.HoverTooltip(Loc.T("Can only be changed when both currently selected and profile where this checkbox is checked are disabled."));
         }
         bool appliesToMultiple = _manager.DefaultProfile == _selector.Selected || _manager.DefaultLocalPlayerProfile == _selector.Selected;
 
@@ -346,7 +346,7 @@ public class ProfilePanel
             return;
 
         ImGui.TableSetupColumn("##charaDel", ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
-        ImGui.TableSetupColumn("Character", ImGuiTableColumnFlags.WidthFixed, 320 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(Loc.T("Character"), ImGuiTableColumnFlags.WidthFixed, 320 * ImGuiHelpers.GlobalScale);
         ImGui.TableHeadersRow();
 
         if (appliesToMultiple)
@@ -354,7 +354,7 @@ public class ProfilePanel
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted("Applies to multiple targets");
+            ImGui.TextUnformatted(Loc.T("Applies to multiple targets"));
             return;
         }
 
@@ -367,7 +367,7 @@ public class ProfilePanel
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted("No characters are associated with this profile");
+            ImGui.TextUnformatted(Loc.T("No characters are associated with this profile"));
         }
 
         foreach (var (character, idx) in charas)
@@ -376,14 +376,14 @@ public class ProfilePanel
             ImGui.TableNextColumn();
             var keyValid = _configuration.UISettings.DeleteTemplateModifier.IsActive();
             var tt = keyValid
-                ? "Remove this character from the profile."
-                : $"Remove this character from the profile.\nHold {_configuration.UISettings.DeleteTemplateModifier} to remove.";
+                ? Loc.T("Remove this character from the profile.")
+                : Loc.F("Remove this character from the profile.\nHold {0} to remove.", _configuration.UISettings.DeleteTemplateModifier);
 
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), new Vector2(ImGui.GetFrameHeight()), tt, !keyValid, true))
                 _endAction = () => _manager.DeleteCharacter(_selector.Selected!, character);
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(!_selector.IncognitoMode ? $"{character.ToNameWithoutOwnerName()}{character.TypeToString()}" : "Incognito");
+            ImGui.TextUnformatted(!_selector.IncognitoMode ? $"{character.ToNameWithoutOwnerName()}{Loc.T(character.TypeToString())}" : Loc.T("Incognito"));
 
             var profiles = _manager.GetEnabledProfilesByActor(character).ToList();
             if (profiles.Count > 1)
@@ -409,10 +409,10 @@ public class ProfilePanel
                 ImGui.PopStyleColor();
 
                 if (profiles.Any(x => x.IsTemporary))
-                    ImGuiUtil.HoverTooltip("This character is being affected by temporary profile set by external plugin. This profile will not be applied!");
+                    ImGuiUtil.HoverTooltip(Loc.T("This character is being affected by temporary profile set by external plugin. This profile will not be applied!"));
                 else
-                    ImGuiUtil.HoverTooltip(profiles[0] != _selector.Selected! ? "Several profiles are trying to affect this character. This profile will not be applied!" :
-                        "Several profiles are trying to affect this character. This profile is being applied.");
+                    ImGuiUtil.HoverTooltip(profiles[0] != _selector.Selected! ? Loc.T("Several profiles are trying to affect this character. This profile will not be applied!") :
+                        Loc.T("Several profiles are trying to affect this character. This profile is being applied."));
             }
         }
 
@@ -430,7 +430,7 @@ public class ProfilePanel
         ImGui.TableSetupColumn("##Index", ImGuiTableColumnFlags.WidthFixed, 30 * ImGuiHelpers.GlobalScale);
         ImGui.TableSetupColumn("##Enabled", ImGuiTableColumnFlags.WidthFixed, 30 * ImGuiHelpers.GlobalScale);
 
-        ImGui.TableSetupColumn("Template", ImGuiTableColumnFlags.WidthFixed, 220 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(Loc.T("Template"), ImGuiTableColumnFlags.WidthFixed, 220 * ImGuiHelpers.GlobalScale);
 
         ImGui.TableSetupColumn("##editbtn", ImGuiTableColumnFlags.WidthFixed, 120 * ImGuiHelpers.GlobalScale);
 
@@ -444,8 +444,8 @@ public class ProfilePanel
             ImGui.TableNextColumn();
             var keyValid = _configuration.UISettings.DeleteTemplateModifier.IsActive();
             var tt = keyValid
-                ? "Remove this template from the profile."
-                : $"Remove this template from the profile.\nHold {_configuration.UISettings.DeleteTemplateModifier} to remove.";
+                ? Loc.T("Remove this template from the profile.")
+                : Loc.F("Remove this template from the profile.\nHold {0} to remove.", _configuration.UISettings.DeleteTemplateModifier);
 
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), new Vector2(ImGui.GetFrameHeight()), tt, !keyValid, true))
                 _endAction = () => _manager.DeleteTemplate(_selector.Selected!, idx);
@@ -457,7 +457,7 @@ public class ProfilePanel
             var enabled = !_selector.Selected!.DisabledTemplates.Contains(template.UniqueId);
             if (ImGui.Checkbox("##EnableCheckbox", ref enabled))
                 _manager.ToggleTemplate(_selector.Selected!, idx);
-            ImGuiUtil.HoverTooltip("Whether this template is applied to the profile.");
+            ImGuiUtil.HoverTooltip(Loc.T("Whether this template is applied to the profile."));
 
             ImGui.TableNextColumn();
 
@@ -469,7 +469,7 @@ public class ProfilePanel
 
             var disabledCondition = _templateEditorManager.IsEditorActive || template.IsWriteProtected;
 
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Edit.ToIconString(), new Vector2(ImGui.GetFrameHeight()), "Open this template in the template editor.", disabledCondition, true))
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Edit.ToIconString(), new Vector2(ImGui.GetFrameHeight()), Loc.T("Open this template in the template editor."), disabledCondition, true))
                 _templateEditorEvent.Invoke(TemplateEditorEvent.Type.EditorEnableRequested, template);
 
             if (disabledCondition)
@@ -479,7 +479,7 @@ public class ProfilePanel
                 ImGui.PushStyleColor(ImGuiCol.Text, Constants.Colors.Warning);
                 ImGuiUtil.PrintIcon(FontAwesomeIcon.ExclamationTriangle);
                 ImGui.PopStyleColor();
-                ImGuiUtil.HoverTooltip("This template cannot be edited because it is either write protected or you are already editing one of the templates.");
+                ImGuiUtil.HoverTooltip(Loc.T("This template cannot be edited because it is either write protected or you are already editing one of the templates."));
             }
         }
 
@@ -487,7 +487,7 @@ public class ProfilePanel
         ImGui.TableNextColumn();
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("New");
+        ImGui.TextUnformatted(Loc.T("New"));
         ImGui.TableNextColumn();
         _templateCombo.Draw(_selector.Selected!, null, -1);
         ImGui.TableNextRow();
@@ -517,7 +517,7 @@ public class ProfilePanel
         {
             if (source)
             {
-                ImGui.TextUnformatted($"Moving template #{index + 1:D2}...");
+                ImGui.TextUnformatted(Loc.F("Moving template #{0:D2}...", index + 1));
                 if (ImGui.SetDragDropPayload(dragDropLabel, null, 0))
                 {
                     _dragIndex = index;

@@ -24,6 +24,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         try
         {
+            Loc.Init(pluginInterface);
             ECommonsLiteMain.Init(pluginInterface, this);
             InteropAlloc.Init();
 
@@ -55,5 +56,6 @@ public sealed class Plugin : IDalamudPlugin
         _services?.Dispose();
 
         ECommonsLiteMain.Dispose();
+        Loc.Dispose();
     }
 }

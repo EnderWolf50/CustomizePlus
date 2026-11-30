@@ -134,12 +134,12 @@ public class IPCTestTab //: IDisposable
         if (_targetCharacterName == null)
             _targetCharacterName = _gameObjectService.GetCurrentPlayerName();
 
-        ImGui.Text($"Version: {_apiVersion.Item1}.{_apiVersion.Item2}");
+        ImGui.Text(Loc.F("Version: {0}.{1}", _apiVersion.Item1, _apiVersion.Item2));
 
-        ImGui.Text($"IsValid: {_validResult} ({_lastValidCheckAt} UTC)");
+        ImGui.Text(Loc.F("IsValid: {0} ({1} UTC)", _validResult, _lastValidCheckAt));
 
         ImGui.SameLine();
-        if(ImGui.Button("Check IPC validity") || _lastValidCheckAt == DateTime.MinValue)
+        if(ImGui.Button(Loc.T("Check IPC validity")) || _lastValidCheckAt == DateTime.MinValue)
         {
             _validResult = _isValidIpcFunc();
             _lastValidCheckAt = DateTime.UtcNow;
@@ -147,7 +147,7 @@ public class IPCTestTab //: IDisposable
 
         ImGui.Separator();
 
-        if (ImGui.Button("Owned Actors Temporary Profile Test"))
+        if (ImGui.Button(Loc.T("Owned Actors Temporary Profile Test")))
         {
             bool found = false;
             foreach(var obj  in _objectManager.Objects)
@@ -183,13 +183,13 @@ public class IPCTestTab //: IDisposable
 
         ImGui.Separator();
 
-        ImGui.Text($"Memory: {(string.IsNullOrWhiteSpace(_rememberedProfileJson) ? "empty" : "has data")}");
+        ImGui.Text(Loc.F("Memory: {0}", string.IsNullOrWhiteSpace(_rememberedProfileJson) ? Loc.T("empty") : Loc.T("has data")));
 
-        ImGui.Text("Character to operate on:");
+        ImGui.Text(Loc.T("Character to operate on:"));
         ImGui.SameLine();
         ImGui.InputText("##operateon", ref _targetCharacterName, 128);
 
-        if (ImGui.Button("Copy current profile into memory"))
+        if (ImGui.Button(Loc.T("Copy current profile into memory")))
         {
             var actors = _gameObjectService.FindActorsByName(_targetCharacterName).ToList();
             if (actors.Count == 0)
@@ -206,7 +206,7 @@ public class IPCTestTab //: IDisposable
             _popupSystem.ShowPopup(PopupSystem.Messages.IPCProfileRemembered);
         }
 
-        if (ImGui.Button("GetActiveProfileIdOnCharacter into clipboard"))
+        if (ImGui.Button(Loc.T("GetActiveProfileIdOnCharacter into clipboard")))
         {
             var actors = _gameObjectService.FindActorsByName(_targetCharacterName).ToList();
             if (actors.Count == 0)
@@ -228,7 +228,7 @@ public class IPCTestTab //: IDisposable
 
         using (var disabled = ImRaii.Disabled(_rememberedProfileJson == null))
         {
-            if (ImGui.Button("SetTemporaryProfileOnCharacter from memory") && _rememberedProfileJson != null)
+            if (ImGui.Button(Loc.T("SetTemporaryProfileOnCharacter from memory")) && _rememberedProfileJson != null)
             {
                 var actors = _gameObjectService.FindActorsByName(_targetCharacterName).ToList();
                 if (actors.Count == 0)
@@ -266,7 +266,7 @@ public class IPCTestTab //: IDisposable
 
         ImGui.Separator();
 
-        if (ImGui.Button("Copy user profile list to clipboard"))
+        if (ImGui.Button(Loc.T("Copy user profile list to clipboard")))
         {
             ImGui.SetClipboardText(string.Join("\n", 
                 _getProfileListIpcFunc().Select(x => $"{x.UniqueId}, {x.Name}, {x.VirtualPath}," +
@@ -274,11 +274,11 @@ public class IPCTestTab //: IDisposable
             _popupSystem.ShowPopup(PopupSystem.Messages.IPCCopiedToClipboard);
         }
 
-        ImGui.Text("Profile Unique ID:");
+        ImGui.Text(Loc.T("Profile Unique ID:"));
         ImGui.SameLine();
         ImGui.InputText("##profileguid", ref _targetProfileId, 128);
 
-        if (ImGui.Button("Get profile by Unique ID into clipboard"))
+        if (ImGui.Button(Loc.T("Get profile by Unique ID into clipboard")))
         {
             (int result, string? profileJson) = _getProfileByIdIpcFunc(Guid.Parse(_targetProfileId));
             if (result == 0)
@@ -293,7 +293,7 @@ public class IPCTestTab //: IDisposable
             }
         }
 
-        if (ImGui.Button("Get profile by Unique ID into memory"))
+        if (ImGui.Button(Loc.T("Get profile by Unique ID into memory")))
         {
             (int result, string? profileJson) = _getProfileByIdIpcFunc(Guid.Parse(_targetProfileId));
             if (result == 0)
@@ -308,7 +308,7 @@ public class IPCTestTab //: IDisposable
             }
         }
 
-        if (ImGui.Button("Enable profile by Unique ID"))
+        if (ImGui.Button(Loc.T("Enable profile by Unique ID")))
         {
             int result = _enableProfileByUniqueIdIpcFunc(Guid.Parse(_targetProfileId));
             if (result == 0)
@@ -322,7 +322,7 @@ public class IPCTestTab //: IDisposable
             }
         }
 
-        if (ImGui.Button("Disable profile by Unique ID"))
+        if (ImGui.Button(Loc.T("Disable profile by Unique ID")))
         {
             int result = _disableProfileByUniqueIdIpcFunc(Guid.Parse(_targetProfileId));
             if (result == 0)
@@ -338,11 +338,11 @@ public class IPCTestTab //: IDisposable
 
         ImGui.Separator();
 
-        ImGui.Text("Profile priority:");
+        ImGui.Text(Loc.T("Profile priority:"));
         ImGui.SameLine();
         ImGui.InputInt("##profilepriority", ref _targetProfilePriority);
 
-        if (ImGui.Button("Set profile priority by Unique ID"))
+        if (ImGui.Button(Loc.T("Set profile priority by Unique ID")))
         {
             int result = _setPriorityByUniqueIdIpcFunc(Guid.Parse(_targetProfileId), _targetProfilePriority);
             if (result == 0)
@@ -374,7 +374,7 @@ public class IPCTestTab //: IDisposable
             }
         }
 
-        if (ImGui.Button("Add character to profile"))
+        if (ImGui.Button(Loc.T("Add character to profile")))
         {
             int result = _addPlayerCharacterIpcFunc(Guid.Parse(_targetProfileId), _targetCharacterName, WorldId.AnyWorld.Id);
 
@@ -387,7 +387,7 @@ public class IPCTestTab //: IDisposable
             }
         }
 
-        if (ImGui.Button("Remove character from profile"))
+        if (ImGui.Button(Loc.T("Remove character from profile")))
         {
             int result = _removePlayerCharacterIpcFunc(Guid.Parse(_targetProfileId), _targetCharacterName, WorldId.AnyWorld.Id);
 
@@ -402,7 +402,7 @@ public class IPCTestTab //: IDisposable
 
         ImGui.Separator();
 
-        if (ImGui.Button("Copy list of templates in profile to clipboard"))
+        if (ImGui.Button(Loc.T("Copy list of templates in profile to clipboard")))
         {
             var result = _getProfileTemplatesIpcFunc(Guid.Parse(_targetProfileId));
 
@@ -424,11 +424,11 @@ public class IPCTestTab //: IDisposable
 
         ImGui.Separator();
 
-        ImGui.Text("Cutscene actor index:");
+        ImGui.Text(Loc.T("Cutscene actor index:"));
         ImGui.SameLine();
         ImGui.InputInt("##cutsceneactoridx", ref _cutsceneActorIdx);
 
-        ImGui.Text("Cutscene actor parent index:");
+        ImGui.Text(Loc.T("Cutscene actor parent index:"));
         ImGui.SameLine();
         ImGui.InputInt("##cutsceneactorparentidx", ref _cutsceneActorParentIdx);
 

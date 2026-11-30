@@ -59,7 +59,7 @@ public class ProfileFileSystem : FileSystem<Profile>, IDisposable, ISavable
                     }
                     catch (Exception ex)
                     {
-                        _messageService.NotificationMessage(ex, $"Could not move profile to {path} because the folder could not be created.", NotificationType.Error);
+                        _messageService.NotificationMessage(ex, Loc.F("Could not move profile to {0} because the folder could not be created.", path), NotificationType.Error);
                     }
 
                 CreateDuplicateLeaf(parent, profile.Name.Text, profile);

@@ -64,7 +64,7 @@ public class ActorAssignmentUi
             return;
 
         ImGui.SetNextItemWidth(width);
-        if (ImGui.InputTextWithHint("##NewCharacter", "Character Name...", ref _newCharacterName, 32))
+        if (ImGui.InputTextWithHint("##NewCharacter", Loc.T("Character Name..."), ref _newCharacterName, 32))
             UpdateIdentifiersInternal();
     }
 

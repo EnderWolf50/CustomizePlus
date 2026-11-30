@@ -60,7 +60,7 @@ public sealed class TemplateFileSystem : FileSystem<Template>, IDisposable, ISav
                     }
                     catch (Exception ex)
                     {
-                        _messageService.NotificationMessage(ex, $"Could not move template to {path} because the folder could not be created.", NotificationType.Error);
+                        _messageService.NotificationMessage(ex, Loc.F("Could not move template to {0} because the folder could not be created.", path), NotificationType.Error);
                     }
 
                 CreateDuplicateLeaf(parent, template.Name.Text, template);

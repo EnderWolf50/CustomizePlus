@@ -57,7 +57,7 @@ public class CommandService : IDisposable
 
         foreach (var command in Commands)
         {
-            _commandManager.AddHandler(command, new CommandInfo(OnMainCommand) { HelpMessage = "Toggles main plugin window if no commands passed. Use \"/customize help\" for list of available commands." });
+            _commandManager.AddHandler(command, new CommandInfo(OnMainCommand) { HelpMessage = Loc.T("Toggles main plugin window if no commands passed. Use \"/customize help\" for list of available commands.") });
         }
     }
 
@@ -73,7 +73,7 @@ public class CommandService : IDisposable
     {
         if (_boneEditorPanel.IsEditorActive)
         {
-            _messageService.NotificationMessage("Customize+ commands cannot be used when editor is active", NotificationType.Error);
+            _messageService.NotificationMessage(Loc.T("Customize+ commands cannot be used when editor is active"), NotificationType.Error);
             return;
         }
 
@@ -100,12 +100,12 @@ public class CommandService : IDisposable
     private bool PrintHelp(string argument)
     {
         if (!string.Equals(argument, "help", StringComparison.OrdinalIgnoreCase) && argument != "?")
-            _chatService.PrintInChat(new SeStringBuilder().AddText("The given argument ").AddRed(argument, true)
-                .AddText(" is not valid. Valid arguments are:").BuiltString);
+            _chatService.PrintInChat(new SeStringBuilder().AddText(Loc.T("The given argument ")).AddRed(argument, true)
+                .AddText(Loc.T(" is not valid. Valid arguments are:")).BuiltString);
         else
-            _chatService.PrintInChat(new SeStringBuilder().AddText("Valid arguments for /customize are:").BuiltString);
+            _chatService.PrintInChat(new SeStringBuilder().AddText(Loc.T("Valid arguments for /customize are:")).BuiltString);
 
-        _chatService.PrintInChat(new SeStringBuilder().AddCommand("profile", "Change the state of profiles. Use without arguments for help.")
+        _chatService.PrintInChat(new SeStringBuilder().AddCommand("profile", Loc.T("Change the state of profiles. Use without arguments for help."))
             .BuiltString);
         return true;
     }
@@ -122,19 +122,19 @@ public class CommandService : IDisposable
 
         if (argumentList.Length != 2 || subArgumentList == null || (subArgumentList.Length != 2 && !isTurningOffAllProfiles))
         {
-            _chatService.PrintInChat(new SeStringBuilder().AddText($"Usage: /customize profile ")
+            _chatService.PrintInChat(new SeStringBuilder().AddText(Loc.T("Usage: /customize profile "))
                 .AddBlue("enable, disable or toggle", true)
                 .AddText(" ")
-                .AddRed("Character Name", true)
+                .AddRed(Loc.T("Character Name"), true)
                 .AddText(",")
-                .AddYellow("Profile Name", true)
+                .AddYellow(Loc.T("Profile Name"), true)
                 .BuiltString);
             _chatService.PrintInChat(new SeStringBuilder().AddText("    》 ").AddBlue("disable", true)
-                .AddText(" option can also be used without supplying profile name to turn off currently active profile for the character").BuiltString);
+                .AddText(Loc.T(" option can also be used without supplying profile name to turn off currently active profile for the character")).BuiltString);
             _chatService.PrintInChat(new SeStringBuilder().AddText("    》 ")
-                .AddRed("Character Name", true).AddText(" can be either full character name or one of the following:").BuiltString);
-            _chatService.PrintInChat(new SeStringBuilder().AddText("    》 To apply to yourself: ").AddBlue("<me>").AddText(", ").AddBlue("self").BuiltString);
-            _chatService.PrintInChat(new SeStringBuilder().AddText("    》 To apply to target: ").AddBlue("<t>").AddText(", ").AddBlue("target").BuiltString);
+                .AddRed(Loc.T("Character Name"), true).AddText(Loc.T(" can be either full character name or one of the following:")).BuiltString);
+            _chatService.PrintInChat(new SeStringBuilder().AddText(Loc.T("    》 To apply to yourself: ")).AddBlue("<me>").AddText(", ").AddBlue("self").BuiltString);
+            _chatService.PrintInChat(new SeStringBuilder().AddText(Loc.T("    》 To apply to target: ")).AddBlue("<t>").AddText(", ").AddBlue("target").BuiltString);
             return;
         }
 
@@ -144,7 +144,7 @@ public class CommandService : IDisposable
         {
             if (!_profileManager.Profiles.Any())
             {
-                _chatService.PrintInChat(new SeStringBuilder().AddText("This command cannot be executed because no profiles exist").BuiltString);
+                _chatService.PrintInChat(new SeStringBuilder().AddText(Loc.T("This command cannot be executed because no profiles exist")).BuiltString);
                 return;
             }
 
@@ -205,11 +205,11 @@ public class CommandService : IDisposable
             if((!isTurningOffAllProfiles && targetProfile == null) || (isTurningOffAllProfiles && profilesToDisable.Count == 0))
             {
                 _chatService.PrintInChat(new SeStringBuilder()
-                    .AddText("Cannot execute command because profile ")
-                    .AddYellow(string.IsNullOrWhiteSpace(profileName) ? "[Any enabled profile]" : profileName)
-                    .AddText(" for ")
+                    .AddText(Loc.T("Cannot execute command because profile "))
+                    .AddYellow(string.IsNullOrWhiteSpace(profileName) ? Loc.T("[Any enabled profile]") : profileName)
+                    .AddText(Loc.T(" for "))
                     .AddRed(characterName)
-                    .AddText(" was not found").BuiltString);
+                    .AddText(Loc.T(" was not found")).BuiltString);
                 return;
             }
 
@@ -221,12 +221,12 @@ public class CommandService : IDisposable
                     if (targetProfile!.Enabled == state)
                     {
                         _chatService.PrintInChat(new SeStringBuilder()
-                            .AddText("Profile ")
+                            .AddText(Loc.T("Profile "))
                             .AddYellow(targetProfile.Name)
-                            .AddText(" for ")
+                            .AddText(Loc.T(" for "))
                             .AddBlue(characterName)
-                            .AddText(" is already ")
-                            .AddGreen((bool)state ? "enabled" : "disabled").BuiltString);
+                            .AddText(Loc.T(" is already "))
+                            .AddGreen((bool)state ? Loc.T("enabled") : Loc.T("disabled")).BuiltString);
                         return;
                     }
 
@@ -246,21 +246,21 @@ public class CommandService : IDisposable
             {
                 if (isTurningOffAllProfiles)
                     _chatService.PrintInChat(new SeStringBuilder()
-                        .AddYellow($"{profilesToDisable.Count} profile(s)")
-                        .AddText(" successfully ")
-                        .AddBlue("disabled")
-                        .AddText(" for ")
+                        .AddYellow(Loc.F("{0} profile(s)", profilesToDisable.Count))
+                        .AddText(Loc.T(" successfully "))
+                        .AddBlue(Loc.T("disabled"))
+                        .AddText(Loc.T(" for "))
                         .AddRed(characterName).BuiltString);
                 else
                     _chatService.PrintInChat(new SeStringBuilder()
-                        .AddText("Profile ")
+                        .AddText(Loc.T("Profile "))
                         .AddYellow(targetProfile!.Name)
-                        .AddText(" was successfully ")
-                        .AddBlue(state != null ? ((bool)state ? "enabled" : "disabled") : "toggled")
-                        .AddText(" for ")
+                        .AddText(Loc.T(" was successfully "))
+                        .AddBlue(state != null ? ((bool)state ? Loc.T("enabled") : Loc.T("disabled")) : Loc.T("toggled"))
+                        .AddText(Loc.T(" for "))
                         .AddRed(string.Join(',', targetProfile.Characters.Select(x => x.ToNameWithoutOwnerName())))
                         .AddText(". ")
-                        .AddItalics($"({profilesToDisable.Count} profile(s) disabled)")
+                        .AddItalics(Loc.F("({0} profile(s) disabled)", profilesToDisable.Count))
                         .BuiltString);
             }
 
@@ -268,7 +268,7 @@ public class CommandService : IDisposable
         catch (Exception e)
         {
             _chatService.PrintInChat(new SeStringBuilder()
-                .AddRed($"Error while changing state of profile, details are available in dalamud log").BuiltString);
+                .AddRed(Loc.T("Error while changing state of profile, details are available in dalamud log")).BuiltString);
 
             _logger.Error($"Error while changing state of profile by command:\n" +
                             $"Profile name \"{(string.IsNullOrWhiteSpace(profileName) ? "empty (none provided)" : profileName)}\"\n" +

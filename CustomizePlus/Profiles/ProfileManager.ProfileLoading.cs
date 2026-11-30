@@ -123,7 +123,7 @@ public partial class ProfileManager : IDisposable
         else
         {
             _logger.Warning($"Unable to automatically migrate \"{profile.Name}\" to V5, unknown character name: {characterName}");
-            _messageService.NotificationMessage($"Unable to detect character type for profile \"{profile.Name}\", please set character for this profile manually.", Dalamud.Interface.ImGuiNotification.NotificationType.Error);
+            _messageService.NotificationMessage(Loc.F("Unable to detect character type for profile \"{0}\", please set character for this profile manually.", profile.Name), Dalamud.Interface.ImGuiNotification.NotificationType.Error);
         }
 
         if (profile.Characters.Count > 0)
