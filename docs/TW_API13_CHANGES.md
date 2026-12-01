@@ -31,6 +31,7 @@ Checked and left unchanged:
 - `CustomizePlus/Profiles/ProfileManager.ProfileLoading.cs` migrates V4 profiles to players only for two-word names. V4 profiles predate the Taiwan client, so no Taiwan profile takes that path.
 - `CustomizePlus/Core/Extensions/StringExtensions.cs` (`Incognify`) shortens names in logs only.
 - Traditional Chinese review fix: `(Accessory)` reads 時尚配件 (Addon:13671), as the game and Penumbra write it.
+- Kept-English decisions: the nouns `profile`/`profiles` and `template`/`templates` that the profile and template selectors pass to OtterGui's delete button go through `Loc.T` (設定檔, 範本); the game World reads 伺服器 per the glossary (a changelog line). Bone display names stay English (decision returned to the user).
 
 ## Build and package
 
@@ -67,6 +68,7 @@ Pending in the Taiwan client:
 - LoporritSync's profile sync over Customize+ IPC.
 - With Dalamud language `tw`, the main window tabs, settings, profile and template panels (including owned-actor suffixes), bone editor (including bone family group headers, family tooltips, and reset/revert attribute tooltips), popups, `/customize` chat output and the changelog show Traditional Chinese; after switching Dalamud to English they show English again.
 - Review fix: an owned ornament's profile entry shows 時尚配件 under `tw`.
+- Kept-English decisions: under `tw`, hover the delete button in the Profiles and Templates tabs: the tooltip names 設定檔 or 範本 inside OtterGui's English sentence; with English it is upstream's text.
 
 ## Rebase policy
 

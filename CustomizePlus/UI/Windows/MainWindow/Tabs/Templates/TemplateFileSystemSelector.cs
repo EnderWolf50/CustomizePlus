@@ -392,7 +392,7 @@ public class TemplateFileSystemSelector : FileSystemSelector<Template, TemplateS
     }
 
     private void DeleteButton(Vector2 size)
-        => DeleteSelectionButton(size, _configuration.UISettings.DeleteTemplateModifier, "template", "templates", (template) =>
+        => DeleteSelectionButton(size, _configuration.UISettings.DeleteTemplateModifier, Loc.T("template"), Loc.T("templates"), (template) =>
         {
             if (_editorManager.IsEditorActive)
             {

@@ -199,7 +199,7 @@ public class ProfileFileSystemSelector : FileSystemSelector<Profile, ProfileStat
     }
 
     private void DeleteButton(Vector2 size)
-        => DeleteSelectionButton(size, _configuration.UISettings.DeleteTemplateModifier, "profile", "profiles", _profileManager.Delete);
+        => DeleteSelectionButton(size, _configuration.UISettings.DeleteTemplateModifier, Loc.T("profile"), Loc.T("profiles"), _profileManager.Delete);
 
     #region Filters
 

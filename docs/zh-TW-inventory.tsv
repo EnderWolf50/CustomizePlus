@@ -978,7 +978,7 @@ a52aaed15a	CustomizePlus/UI/Windows/CPlusChangeLog.cs	201	translate	P2	"All new 
 2f3650be30	CustomizePlus/UI/Windows/CPlusChangeLog.cs	210	translate	P2	"Fixed ""Limit to my creatures"" setting not working correctly. (2.0.4.2)"	!Fixed=固定#Addon:7982:0	修正「Limit to my creatures」設定無法正常運作的問題。（2.0.4.2）	
 ba58efe13a	CustomizePlus/UI/Windows/CPlusChangeLog.cs	211	translate	P2	Added additional logging. (2.0.4.2)		新增額外的記錄。（2.0.4.2）	
 dcefd36d72	CustomizePlus/UI/Windows/CPlusChangeLog.cs	214	log	-	Version 2.0.4.1			
-82f62b60f7	CustomizePlus/UI/Windows/CPlusChangeLog.cs	215	translate	P2	Added support for new worlds.		新增對新 World 的支援。	
+82f62b60f7	CustomizePlus/UI/Windows/CPlusChangeLog.cs	215	translate	P2	Added support for new worlds.		新增對新伺服器的支援。	
 987ef3eb55	CustomizePlus/UI/Windows/CPlusChangeLog.cs	216	translate	P2	Source code maintenance - external libraries update.		原始碼維護 - 外部函式庫更新。	
 f9005c71d5	CustomizePlus/UI/Windows/CPlusChangeLog.cs	219	log	-	Version 2.0.4.0			
 3ec6c67264	CustomizePlus/UI/Windows/CPlusChangeLog.cs	220	translate	P2	Version 3 IPC has been removed, any plugins still relying on it will stop working until updated.		第 3 版 IPC 已移除，仍依賴它的插件在更新前將無法運作。	
@@ -1246,8 +1246,8 @@ bc040b7819	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSe
 e87028f490	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	192	translate	P1	No profile selected.	profile=設定檔#glossary	未選擇設定檔。	
 7e7e8b34f5	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	193	translate	P1	Clone the currently selected profile to a duplicate	profile=設定檔#glossary	將目前選擇的設定檔複製為副本	
 113cae6155	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	198	internal-id	-				
-a2c872249b	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	202	preserve	-	profile			
-a5c38168a0	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	202	preserve	-	profiles			
+a2c872249b	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	202	translate	P1	profile	profile=設定檔#glossary	設定檔	kept decision 569; noun inserted into OtterGui's delete button tooltip
+a5c38168a0	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	202	translate	P1	profiles		設定檔	kept decision 570; noun inserted into OtterGui's delete button tooltip
 0f2bf48b7d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	212	translate	P1	Filter profiles for those where their full paths or names contain the given substring.\n		篩選完整路徑或名稱包含指定子字串的設定檔。\n	
 f629daa14d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfileFileSystemSelector.cs	213	translate	P1	Enter n:[string] to filter only for profile names and no paths.	string=字串#Addon:3632:0;profile=設定檔#glossary	輸入 n:[字串] 只篩選設定檔名稱，不篩選路徑。	
 33ed0031ce	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	47	translate	P1	No Selection		未選擇	
@@ -1533,8 +1533,8 @@ d2c1fb11e3	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystem
 507a8ad3b0	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	379	translate	P1	No template selected.	template=範本#glossary	未選擇範本。	
 e2aea2240d	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	380	translate	P1	Clone the currently selected template to a duplicate	template=範本#glossary	將目前選擇的範本複製為副本	
 dfe80a9122	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	391	internal-id	-				
-073dcd0d0b	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	395	preserve	-	template			
-c1f96ac5a6	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	395	preserve	-	templates			
+073dcd0d0b	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	395	translate	P1	template	template=範本#glossary	範本	kept decision 571; noun inserted into OtterGui's delete button tooltip
+c1f96ac5a6	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	395	translate	P1	templates		範本	kept decision 572; noun inserted into OtterGui's delete button tooltip
 c615505efa	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	414	translate	P1	Filter templates for those where their full paths or names contain the given substring.\n		篩選完整路徑或名稱包含指定子字串的範本。\n	
 a158064c26	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	415	translate	P1	Enter n:[string] to filter only for template names and no paths.	string=字串#Addon:3632:0;template=範本#glossary	輸入 n:[字串] 只篩選範本名稱，不篩選路徑。	
 d156930468	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplatePanel.cs	41	translate	P1	No Selection		未選擇	
