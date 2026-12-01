@@ -1277,7 +1277,7 @@ fe2ee25430	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	245
 2c82a6709a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	246	translate	P1	That means if two or more profiles affect same character, profile with higher priority will be applied to that character.	profile=設定檔#glossary	也就是說，若兩個以上的設定檔影響同一角色，將對該角色套用優先順序較高的設定檔。	
 42dfd74156	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	257	translate	P1	 (Mount)	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	 (坐騎)	
 30dba8953a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	258	translate	P1	 (Companion)	!Companion=搭檔#Addon:3511:0	 (寵物)	
-5dca8dbe27	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	259	translate	P1	 (Accessory)		 (時尚配飾)	
+5dca8dbe27	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	259	translate	P1	 (Accessory)		 (時尚配件)	
 4cc48d544d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	260	translate	P1	 (Owned {0})		 (從屬 {0})	
 b0abea1ab4	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	271	internal-id	-	Limit to my creatures			
 dc691b70dc	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	284	translate	P1	Apply to player character	Player=玩家#Addon:973:0;Character=角色#Addon:230:0	套用至玩家角色	

@@ -30,6 +30,7 @@ Checked and left unchanged:
 
 - `CustomizePlus/Profiles/ProfileManager.ProfileLoading.cs` migrates V4 profiles to players only for two-word names. V4 profiles predate the Taiwan client, so no Taiwan profile takes that path.
 - `CustomizePlus/Core/Extensions/StringExtensions.cs` (`Incognify`) shortens names in logs only.
+- Traditional Chinese review fix: `(Accessory)` reads 時尚配件 (Addon:13671), as the game and Penumbra write it.
 
 ## Build and package
 
@@ -65,6 +66,7 @@ Pending in the Taiwan client:
 - GPose enter and exit detection, and the Anamnesis and Brio posing detection.
 - LoporritSync's profile sync over Customize+ IPC.
 - With Dalamud language `tw`, the main window tabs, settings, profile and template panels (including owned-actor suffixes), bone editor (including bone family group headers, family tooltips, and reset/revert attribute tooltips), popups, `/customize` chat output and the changelog show Traditional Chinese; after switching Dalamud to English they show English again.
+- Review fix: an owned ornament's profile entry shows 時尚配件 under `tw`.
 
 ## Rebase policy
 
