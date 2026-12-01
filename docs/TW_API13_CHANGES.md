@@ -15,6 +15,7 @@
   - `ca42694` (from `36e41ee`, patch-id `00c3356e69a56b045a8bb3f56974411580a70af5`), `DataContainers/DictWorld.cs`: on the Taiwan client, the world dictionary also keeps rows with `UserType` 151 and `RowId` >= 4028, and the `Worlds` data share moves from V9 to V10. The Taiwan `World` sheet marks its eight worlds (4028 伊弗利特 through 4035 泰坦) `IsPublic = false` with non-Latin names, so upstream's filter drops them. `VerifyWorld` then rejects every Taiwan home world, and the world picker in the character assignment UI lists none.
 
 - Traditional Chinese (Taiwan) interface localization: added `CustomizePlus/Loc.cs` and the catalog `CustomizePlus/Localization/zh-TW.json` (470 entries, embedded in `CustomizePlus.csproj`), called `Loc.Init`/`Loc.Dispose` in `Plugin.cs`, and recorded the string audit in `docs/zh-TW-inventory.tsv`. `Loc.T` shows Chinese only while Dalamud's `UiLanguage` is `tw`, and English otherwise. Wrapped the chat output and command help in `Core/Services/CommandService.cs`, the notifications, popups, plugin state messages, the settings, profile, template and bone editor tabs, the debug tabs and the changelog entries. The precision slider format in `BoneEditorPanel.cs` became two templates (`{0} Place`, `{0} Places`) instead of a plural suffix, and the reset and revert tooltips pass the translated attribute name. `CustomizePlus.GameData` has no catalog, so the actor type suffix from `TypeToString` is translated at its call site in `ProfilePanel.cs` (` (Bell)`, ` (Mannequin)`, ` (Retainer)`, ` (NPC)`; the owned-object suffixes stay English). Hard-coded `Punchline` and `Description` in `CustomizePlus/CustomizePlus.json`. Bone names, template and profile names, IPC, persisted keys and the support info stay English, as do strings drawn inside the OtterGui and ECommonsLite submodules.
+- Traditional Chinese gap pass: in `BoneEditorPanel.cs`, replaced `BoneData.BoneFamily.ToString()` group headers and favorite-row family tags with an explicit localized switch (`GetBoneFamilyName`), replaced `Loc.T(_editingAttribute.ToString())` with an explicit switch (`GetBoneAttributeName`), and wrapped `BoneData.DisplayableFamilies` tooltips at draw time; in `ProfilePanel.cs`, localized owned-object actor suffixes (` (Mount)`, ` (Companion)`, ` (Accessory)`, ` (Owned {0})`). Updated `CustomizePlus/Localization/zh-TW.json` (502 entries) and `docs/zh-TW-inventory.tsv`.
 
 Reference changes not ported:
 
@@ -63,7 +64,7 @@ Pending in the Taiwan client:
 - With Glamourer and Penumbra loaded, in either load order, Taiwan world names still show.
 - GPose enter and exit detection, and the Anamnesis and Brio posing detection.
 - LoporritSync's profile sync over Customize+ IPC.
-- With Dalamud language `tw`, the main window tabs, settings, profile and template panels, bone editor, popups, `/customize` chat output and the changelog show Traditional Chinese; after switching Dalamud to English they show English again.
+- With Dalamud language `tw`, the main window tabs, settings, profile and template panels (including owned-actor suffixes), bone editor (including bone family group headers, family tooltips, and reset/revert attribute tooltips), popups, `/customize` chat output and the changelog show Traditional Chinese; after switching Dalamud to English they show English again.
 
 ## Rebase policy
 

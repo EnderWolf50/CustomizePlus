@@ -438,9 +438,9 @@ public class BoneEditorPanel
 
                     CtrlHelper.ArrowToggle($"##{boneGroup.Key}", ref expanded);
                     ImGui.SameLine();
-                    CtrlHelper.StaticLabel(boneGroup.Key.ToString());
+                    CtrlHelper.StaticLabel(GetBoneFamilyName(boneGroup.Key));
                     if (BoneData.DisplayableFamilies.TryGetValue(boneGroup.Key, out var tip) && tip != null)
-                        CtrlHelper.AddHoverText(tip);
+                        CtrlHelper.AddHoverText(Loc.T(tip));
 
                     // sigma
                     var rowMin = ImGui.GetItemRectMin();
@@ -579,11 +579,48 @@ public class BoneEditorPanel
 
     #region ImGui helper functions
 
+    private static string GetBoneAttributeName(BoneAttribute attribute) => attribute switch
+    {
+        BoneAttribute.Position => Loc.T("Position"),
+        BoneAttribute.Rotation => Loc.T("Rotation"),
+        BoneAttribute.Scale => Loc.T("Scale"),
+        _ => attribute.ToString(),
+    };
+
+    private static string GetBoneFamilyName(BoneData.BoneFamily family) => family switch
+    {
+        BoneData.BoneFamily.Root => Loc.T("Root"),
+        BoneData.BoneFamily.Spine => Loc.T("Spine"),
+        BoneData.BoneFamily.Hair => Loc.T("Hair"),
+        BoneData.BoneFamily.Face => Loc.T("Face"),
+        BoneData.BoneFamily.Eyes => Loc.T("Eyes"),
+        BoneData.BoneFamily.Ears => Loc.T("Ears"),
+        BoneData.BoneFamily.Cheeks => Loc.T("Cheeks"),
+        BoneData.BoneFamily.Lips => Loc.T("Lips"),
+        BoneData.BoneFamily.Tongue => Loc.T("Tongue"),
+        BoneData.BoneFamily.Jaw => Loc.T("Jaw"),
+        BoneData.BoneFamily.Chest => Loc.T("Chest"),
+        BoneData.BoneFamily.Arms => Loc.T("Arms"),
+        BoneData.BoneFamily.Hands => Loc.T("Hands"),
+        BoneData.BoneFamily.Tail => Loc.T("Tail"),
+        BoneData.BoneFamily.Groin => Loc.T("Groin"),
+        BoneData.BoneFamily.Legs => Loc.T("Legs"),
+        BoneData.BoneFamily.Feet => Loc.T("Feet"),
+        BoneData.BoneFamily.Earrings => Loc.T("Earrings"),
+        BoneData.BoneFamily.Hat => Loc.T("Hat"),
+        BoneData.BoneFamily.Cape => Loc.T("Cape"),
+        BoneData.BoneFamily.Armor => Loc.T("Armor"),
+        BoneData.BoneFamily.Skirt => Loc.T("Skirt"),
+        BoneData.BoneFamily.Equipment => Loc.T("Equipment"),
+        BoneData.BoneFamily.Unknown => Loc.T("Unknown"),
+        _ => family.ToString(),
+    };
+
     private bool ResetBoneButton(EditRowParams bone)
     {
         var output = ImGuiComponents.IconButton(bone.BoneCodeName, FontAwesomeIcon.Recycle);
         CtrlHelper.AddHoverText(
-            Loc.F("Reset '{0}' to default {1} values", BoneData.GetBoneDisplayName(bone.BoneCodeName), Loc.T(_editingAttribute.ToString())));
+            Loc.F("Reset '{0}' to default {1} values", BoneData.GetBoneDisplayName(bone.BoneCodeName), GetBoneAttributeName(_editingAttribute)));
 
         if (output)
         {
@@ -599,7 +636,7 @@ public class BoneEditorPanel
     {
         var output = ImGuiComponents.IconButton(bone.BoneCodeName, FontAwesomeIcon.ArrowCircleLeft);
         CtrlHelper.AddHoverText(
-            Loc.F("Revert '{0}' to last saved {1} values", BoneData.GetBoneDisplayName(bone.BoneCodeName), Loc.T(_editingAttribute.ToString())));
+            Loc.F("Revert '{0}' to last saved {1} values", BoneData.GetBoneDisplayName(bone.BoneCodeName), GetBoneAttributeName(_editingAttribute)));
 
         if (output)
         {
@@ -866,7 +903,7 @@ public class BoneEditorPanel
             ImGui.SameLine();
         }
 
-        CtrlHelper.StaticLabel(!isFavorite ? displayName : $"{displayName} ({boneFamily})", CtrlHelper.TextAlignment.Left,
+        CtrlHelper.StaticLabel(!isFavorite ? displayName : $"{displayName} ({GetBoneFamilyName(boneFamily)})", CtrlHelper.TextAlignment.Left,
             BoneData.IsIVCSCompatibleBone(codename) ? Loc.F("(IVCS Compatible) {0}", codename) : codename);
 
         if (valueChanged)

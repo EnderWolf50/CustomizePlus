@@ -248,6 +248,22 @@ public class ProfilePanel
         }
     }
 
+    private static string FormatActorType(ActorIdentifier character)
+    {
+        if (character.Type == Penumbra.GameData.Enums.IdentifierType.Owned)
+        {
+            return character.Kind switch
+            {
+                Dalamud.Game.ClientState.Objects.Enums.ObjectKind.MountType => Loc.T(" (Mount)"),
+                Dalamud.Game.ClientState.Objects.Enums.ObjectKind.Companion => Loc.T(" (Companion)"),
+                Dalamud.Game.ClientState.Objects.Enums.ObjectKind.Ornament => Loc.T(" (Accessory)"),
+                _ => Loc.F(" (Owned {0})", character.Kind),
+            };
+        }
+
+        return Loc.T(character.TypeToString());
+    }
+
     private void DrawAddCharactersArea()
     {
         using (var style = ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0, 0.5f)))
@@ -383,7 +399,7 @@ public class ProfilePanel
                 _endAction = () => _manager.DeleteCharacter(_selector.Selected!, character);
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(!_selector.IncognitoMode ? $"{character.ToNameWithoutOwnerName()}{Loc.T(character.TypeToString())}" : Loc.T("Incognito"));
+            ImGui.TextUnformatted(!_selector.IncognitoMode ? $"{character.ToNameWithoutOwnerName()}{FormatActorType(character)}" : Loc.T("Incognito"));
 
             var profiles = _manager.GetEnabledProfilesByActor(character).ToList();
             if (profiles.Count > 1)

@@ -401,11 +401,11 @@ ee513b4c77	CustomizePlus/Core/Data/BoneData.cs	298	preserve	-	j_f_miken_02_l,Bro
 436aead58a	CustomizePlus/Core/Data/BoneData.cs	301	preserve	-	j_f_miken_02_r,Brow Ridge B Right,Eyes,TRUE,FALSE,j_f_miken_01_r,j_f_miken_02_l			bone name data
 2a9721ed86	CustomizePlus/Core/Data/BoneData.cs	303	preserve	-	iv_fukubu_phys,Upper Belly,Spine,TRUE,FALSE,j_sebo_a,j_sebo_a			bone name data
 53656abc87	CustomizePlus/Core/Data/BoneData.cs	304	preserve	-	ya_fukubu_phys,Lower Belly,Spine,TRUE,FALSE,j_kosi,j_kosi			bone name data
-9f8470448e	CustomizePlus/Core/Data/BoneData.cs	322	preserve	-	NSFW IVCS Compatible Bones			bone name data
-91bb4ba925	CustomizePlus/Core/Data/BoneData.cs	325	preserve	-	Some mods utilize these bones for their physics properties	Some=簡單顯示#Addon:4151:0		bone name data
-a57c37ec3a	CustomizePlus/Core/Data/BoneData.cs	327	preserve	-	Some mods utilize these bones for their physics properties	Some=簡單顯示#Addon:4151:0		bone name data
-7d2aed2f5a	CustomizePlus/Core/Data/BoneData.cs	330	preserve	-	These may behave oddly			bone name data
-9eeb19498f	CustomizePlus/Core/Data/BoneData.cs	333	preserve	-	These bones weren't immediately identifiable.\nIf you can figure out what they're for, let us know and we'll add them to the table.			bone name data
+9f8470448e	CustomizePlus/Core/Data/BoneData.cs	322	translate	P1	NSFW IVCS Compatible Bones		成人向 IVCS 相容骨骼	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs:443
+91bb4ba925	CustomizePlus/Core/Data/BoneData.cs	325	translate	P1	Some mods utilize these bones for their physics properties	!Some=簡單顯示#Addon:4151:0	部分模組會使用這些骨骼的物理屬性	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs:443
+a57c37ec3a	CustomizePlus/Core/Data/BoneData.cs	327	translate	P1	Some mods utilize these bones for their physics properties	!Some=簡單顯示#Addon:4151:0	部分模組會使用這些骨骼的物理屬性	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs:443
+7d2aed2f5a	CustomizePlus/Core/Data/BoneData.cs	330	translate	P1	These may behave oddly		這些骨骼可能會出現異常行為	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs:443
+9eeb19498f	CustomizePlus/Core/Data/BoneData.cs	333	translate	P1	These bones weren't immediately identifiable.\nIf you can figure out what they're for, let us know and we'll add them to the table.		這些骨骼目前無法立即辨識。\n如果你知道它們的用途，請告訴我們，我們會將它們加入表格中。	wrapped at use: CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs:443
 32d873c9d2	CustomizePlus/Core/Data/BoneData.cs	362	log	-	what the fuck?			
 701fdcb74b	CustomizePlus/Core/Data/BoneData.cs	367	log	-	Couldn't parse raw bone table @ row {0}			
 ec71305641	CustomizePlus/Core/Data/BoneData.cs	400	preserve	-	Unknown ({0})			bone name data
@@ -1275,49 +1275,53 @@ cb60be0ef8	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	208
 ce85a5296b	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	232	internal-id	-				
 fe2ee25430	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	245	translate	P1	Profiles with a higher number here take precedence before profiles with a lower number.\n		此處數字較高的設定檔優先於數字較低的設定檔。\n	
 2c82a6709a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	246	translate	P1	That means if two or more profiles affect same character, profile with higher priority will be applied to that character.	profile=設定檔#glossary	也就是說，若兩個以上的設定檔影響同一角色，將對該角色套用優先順序較高的設定檔。	
-b0abea1ab4	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	255	internal-id	-	Limit to my creatures			
-dc691b70dc	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	268	translate	P1	Apply to player character	Player=玩家#Addon:973:0;Character=角色#Addon:230:0	套用至玩家角色	
-90413e5be2	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	273	translate	P1	Apply to retainer	Retainer=僱員#Addon:532:0	套用至僱員	
-b1f79fc14e	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	278	translate	P1	Apply to mannequin	Mannequin=服裝模特#Item:23846:0	套用至服裝模特	
-6ade8cb01c	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	282	translate	P1	Apply to current character		套用至目前角色	
-dbac701304	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	291	translate	P1	Apply to selected NPC	NPC=NPC#glossary	套用至選擇的 NPC	
-76ffe7a2cb	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	303	internal-id	-				
-cf7c98027f	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	305	translate	P1	Apply to any character you are logged in with		套用至您登入的任何角色	
-f92a14c69d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	306	translate	P1	Whether the templates in this profile should be applied to any character you are currently logged in with.\nTakes priority over the next option for said character.\nThis setting cannot be applied to multiple profiles.	profile=設定檔#glossary	是否將此設定檔中的範本套用至您目前登入的任何角色。\n對該角色而言，優先於下一個選項。\n此設定無法套用至多個設定檔。	
-034ac407cc	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	314	translate	P1	Can only be changed when both currently selected and profile where this checkbox is checked are disabled.	profile=設定檔#glossary	只有在目前選擇的設定檔與勾選此核取方塊的設定檔皆停用時才能變更。	
-d0e3416ac3	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	319	internal-id	-				
-f179a2c985	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	326	internal-id	-				
-513de7bd09	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	328	translate	P1	Apply to all players and retainers	Retainer=僱員#Addon:532:0	套用至所有玩家與僱員	
-2873d28a0a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	329	translate	P1	Whether the templates in this profile are applied to all players and retainers without a specific profile.\nThis setting cannot be applied to multiple profiles.	Retainer=僱員#Addon:532:0;profile=設定檔#glossary	是否將此設定檔中的範本套用至所有沒有特定設定檔的玩家與僱員。\n此設定無法套用至多個設定檔。	
-3083e1e1fb	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	337	translate	P1	Can only be changed when both currently selected and profile where this checkbox is checked are disabled.	profile=設定檔#glossary	只有在目前選擇的設定檔與勾選此核取方塊的設定檔皆停用時才能變更。	
-82f62e0510	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	344	internal-id	-	CharacterTable			
-edc3e66010	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	348	internal-id	-				
-a3a90a051b	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	349	translate	P1	Character	Character=角色#Addon:230:0	角色	
-bfd0c15579	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	357	translate	P1	Applies to multiple targets		套用至多個目標	
-841d124c01	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	370	translate	P1	No characters are associated with this profile	profile=設定檔#glossary	沒有角色與此設定檔關聯	
-281085c31a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	379	translate	P1	Remove this character from the profile.	profile=設定檔#glossary	從設定檔中移除此角色。	
-10c2feaf76	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	380	translate	P1	Remove this character from the profile.\nHold {0} to remove.	Hold=按住#Addon:7793:0;profile=設定檔#glossary	從設定檔中移除此角色。\n按住 {0} 以移除。	
-5cba722d20	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	386	preserve	-	{0}{1}			
-2abc178f83	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	386	translate	P1	Incognito	incognito=匿名#glossary	匿名	glossary: incognito=匿名
-840bcf6724	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	412	translate	P1	This character is being affected by temporary profile set by external plugin. This profile will not be applied!	plugin=插件#glossary;profile=設定檔#glossary	外部插件設定的臨時設定檔目前正套用至此角色。您正在編輯的設定檔不會套用！	
-e2d2cae13f	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	414	translate	P1	Several profiles are trying to affect this character. This profile will not be applied!	profile=設定檔#glossary	有多個設定檔正嘗試影響此角色。此設定檔將不會套用！	
-c2fed8e9a6	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	415	translate	P1	Several profiles are trying to affect this character. This profile is being applied.	profile=設定檔#glossary	有多個設定檔正嘗試影響此角色。此設定檔正在套用。	
-62f2807b00	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	425	internal-id	-	TemplateTable			
-86fb499a47	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	429	internal-id	-				
-3dc8237eb7	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	430	internal-id	-				
-a018635e33	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	431	internal-id	-				
-4ade232550	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	433	translate	P1	Template	template=範本#glossary	範本	
-68e0c63e87	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	435	internal-id	-				
-546c1d7dea	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	447	translate	P1	Remove this template from the profile.	profile=設定檔#glossary;template=範本#glossary	從設定檔中移除此範本。	
-81f96b5592	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	448	translate	P1	Remove this template from the profile.\nHold {0} to remove.	Hold=按住#Addon:7793:0;profile=設定檔#glossary;template=範本#glossary	從設定檔中移除此範本。\n按住 {0} 以移除。	
-b8ce342534	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	453	preserve	-	#{0:D2}			
-7c72d01b32	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	458	internal-id	-				
-b0bea472f9	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	460	translate	P1	Whether this template is applied to the profile.	profile=設定檔#glossary;template=範本#glossary	是否將此範本套用至設定檔。	
-e8deeecb5a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	472	translate	P1	Open this template in the template editor.	template=範本#glossary	在範本編輯器中開啟此範本。	
-6eba0e7307	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	482	translate	P1	This template cannot be edited because it is either write protected or you are already editing one of the templates.	template=範本#glossary	無法編輯此範本，因為它已防寫，或您正在編輯其中一個範本。	
-aed5dc4de2	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	490	translate	P1	New		新增	
-d8d500e651	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	501	preserve	-	TemplateDragDrop			
-e3fc5f19a8	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	520	translate	P1	Moving template #{0:D2}...	template=範本#glossary	正在移動範本 #{0:D2}...	
+42dfd74156	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	257	translate	P1	 (Mount)	Mount=乘上坐騎#Addon:774:0;Mount=坐騎#Addon:4964:0;Mount=搭乘機動兵器#Addon:11382:0	 (坐騎)	
+30dba8953a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	258	translate	P1	 (Companion)	!Companion=搭檔#Addon:3511:0	 (寵物)	
+5dca8dbe27	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	259	translate	P1	 (Accessory)		 (時尚配飾)	
+4cc48d544d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	260	translate	P1	 (Owned {0})		 (從屬 {0})	
+b0abea1ab4	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	271	internal-id	-	Limit to my creatures			
+dc691b70dc	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	284	translate	P1	Apply to player character	Player=玩家#Addon:973:0;Character=角色#Addon:230:0	套用至玩家角色	
+90413e5be2	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	289	translate	P1	Apply to retainer	Retainer=僱員#Addon:532:0	套用至僱員	
+b1f79fc14e	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	294	translate	P1	Apply to mannequin	Mannequin=服裝模特#Item:23846:0	套用至服裝模特	
+6ade8cb01c	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	298	translate	P1	Apply to current character		套用至目前角色	
+dbac701304	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	307	translate	P1	Apply to selected NPC	NPC=NPC#glossary	套用至選擇的 NPC	
+76ffe7a2cb	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	319	internal-id	-				
+cf7c98027f	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	321	translate	P1	Apply to any character you are logged in with		套用至您登入的任何角色	
+f92a14c69d	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	322	translate	P1	Whether the templates in this profile should be applied to any character you are currently logged in with.\nTakes priority over the next option for said character.\nThis setting cannot be applied to multiple profiles.	profile=設定檔#glossary	是否將此設定檔中的範本套用至您目前登入的任何角色。\n對該角色而言，優先於下一個選項。\n此設定無法套用至多個設定檔。	
+034ac407cc	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	330	translate	P1	Can only be changed when both currently selected and profile where this checkbox is checked are disabled.	profile=設定檔#glossary	只有在目前選擇的設定檔與勾選此核取方塊的設定檔皆停用時才能變更。	
+d0e3416ac3	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	335	internal-id	-				
+f179a2c985	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	342	internal-id	-				
+513de7bd09	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	344	translate	P1	Apply to all players and retainers	Retainer=僱員#Addon:532:0	套用至所有玩家與僱員	
+2873d28a0a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	345	translate	P1	Whether the templates in this profile are applied to all players and retainers without a specific profile.\nThis setting cannot be applied to multiple profiles.	Retainer=僱員#Addon:532:0;profile=設定檔#glossary	是否將此設定檔中的範本套用至所有沒有特定設定檔的玩家與僱員。\n此設定無法套用至多個設定檔。	
+3083e1e1fb	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	353	translate	P1	Can only be changed when both currently selected and profile where this checkbox is checked are disabled.	profile=設定檔#glossary	只有在目前選擇的設定檔與勾選此核取方塊的設定檔皆停用時才能變更。	
+82f62e0510	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	360	internal-id	-	CharacterTable			
+edc3e66010	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	364	internal-id	-				
+a3a90a051b	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	365	translate	P1	Character	Character=角色#Addon:230:0	角色	
+bfd0c15579	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	373	translate	P1	Applies to multiple targets		套用至多個目標	
+841d124c01	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	386	translate	P1	No characters are associated with this profile	profile=設定檔#glossary	沒有角色與此設定檔關聯	
+281085c31a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	395	translate	P1	Remove this character from the profile.	profile=設定檔#glossary	從設定檔中移除此角色。	
+10c2feaf76	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	396	translate	P1	Remove this character from the profile.\nHold {0} to remove.	Hold=按住#Addon:7793:0;profile=設定檔#glossary	從設定檔中移除此角色。\n按住 {0} 以移除。	
+5cba722d20	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	402	preserve	-	{0}{1}			
+2abc178f83	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	402	translate	P1	Incognito	incognito=匿名#glossary	匿名	glossary: incognito=匿名
+840bcf6724	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	428	translate	P1	This character is being affected by temporary profile set by external plugin. This profile will not be applied!	plugin=插件#glossary;profile=設定檔#glossary	外部插件設定的臨時設定檔目前正套用至此角色。您正在編輯的設定檔不會套用！	
+e2d2cae13f	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	430	translate	P1	Several profiles are trying to affect this character. This profile will not be applied!	profile=設定檔#glossary	有多個設定檔正嘗試影響此角色。此設定檔將不會套用！	
+c2fed8e9a6	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	431	translate	P1	Several profiles are trying to affect this character. This profile is being applied.	profile=設定檔#glossary	有多個設定檔正嘗試影響此角色。此設定檔正在套用。	
+62f2807b00	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	441	internal-id	-	TemplateTable			
+86fb499a47	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	445	internal-id	-				
+3dc8237eb7	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	446	internal-id	-				
+a018635e33	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	447	internal-id	-				
+4ade232550	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	449	translate	P1	Template	template=範本#glossary	範本	
+68e0c63e87	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	451	internal-id	-				
+546c1d7dea	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	463	translate	P1	Remove this template from the profile.	profile=設定檔#glossary;template=範本#glossary	從設定檔中移除此範本。	
+81f96b5592	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	464	translate	P1	Remove this template from the profile.\nHold {0} to remove.	Hold=按住#Addon:7793:0;profile=設定檔#glossary;template=範本#glossary	從設定檔中移除此範本。\n按住 {0} 以移除。	
+b8ce342534	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	469	preserve	-	#{0:D2}			
+7c72d01b32	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	474	internal-id	-				
+b0bea472f9	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	476	translate	P1	Whether this template is applied to the profile.	profile=設定檔#glossary;template=範本#glossary	是否將此範本套用至設定檔。	
+e8deeecb5a	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	488	translate	P1	Open this template in the template editor.	template=範本#glossary	在範本編輯器中開啟此範本。	
+6eba0e7307	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	498	translate	P1	This template cannot be edited because it is either write protected or you are already editing one of the templates.	template=範本#glossary	無法編輯此範本，因為它已防寫，或您正在編輯其中一個範本。	
+aed5dc4de2	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	506	translate	P1	New		新增	
+d8d500e651	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	517	preserve	-	TemplateDragDrop			
+e3fc5f19a8	CustomizePlus/UI/Windows/MainWindow/Tabs/Profiles/ProfilePanel.cs	536	translate	P1	Moving template #{0:D2}...	template=範本#glossary	正在移動範本 #{0:D2}...	
 c13a2ea9ed	CustomizePlus/UI/Windows/MainWindow/Tabs/SettingsTab.cs	61	internal-id	-	MainWindowChild			
 4856fde68e	CustomizePlus/UI/Windows/MainWindow/Tabs/SettingsTab.cs	72	internal-id	-	SettingsChild			
 b519b3f043	CustomizePlus/UI/Windows/MainWindow/Tabs/SettingsTab.cs	98	internal-id	-	##pluginenabled			
@@ -1455,35 +1459,62 @@ b4f095a354	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs
 13fdb49014	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	552	translate	P1	Save as a copy		另存為副本	
 a8610deaf8	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	560	translate	P1	Do not save		不儲存	
 504fc20d26	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	568	translate	P1	Keep editing		繼續編輯	
-7bc55a5a65	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	586	translate	P1	Reset '{0}' to default {1} values		將「{0}」重設為預設的{1}數值	
-e49a957135	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	602	translate	P1	Revert '{0}' to last saved {1} values	Revert=復原#Addon:6285:0	將「{0}」復原為上次儲存的{1}數值	
-fb5979ce35	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	617	internal-id	-	##Propagate{0}			
-e9b3aaa614	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	624	translate	P1	Apply '{0}' transformations to its child bones		將「{0}」的變換套用至其子骨骼	
-2684a0adbc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	640	internal-id	-	##Favorite{0}			
-7719701fdc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	651	translate	P1	Toggle favorite on '{0}' bone	Favorites=我的最愛#Addon:2081:0;bone=骨骼#glossary	切換「{0}」骨骼的我的最愛	
-4eb0136559	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	682	preserve	-	%.{0}f			
-09dcfbe141	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	700	preserve	-	%.{0}f			
-90f7babbbe	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	765	internal-id	-	##{0}-X			
-2b78e907f1	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	788	internal-id	-	##{0}-Y			
-6d78f6d679	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	811	internal-id	-	##{0}-Z			
-987aeca867	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	837	internal-id	-	##{0}-All			
-a6c2de8a42	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	856	parser	-	j_f_			
-9f5191090f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	861	translate	P1	This is a bone from modded skeleton.	bone=骨骼#glossary;skeleton=骨架#glossary	這是來自模組骨架的骨骼。	glossary: skeleton=骨架
-1036a0c2d7	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	862	translate	P1	\nIMPORTANT: The Customize+ team does not provide support for issues related to these bones.		\n重要：Customize+ 團隊不為與這些骨骼相關的問題提供支援。	
-d455b1c9c4	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	863	translate	P1	\nThese bones need special clothing and body mods designed specifically for them.		\n這些骨骼需要專為它們設計的特殊服裝與身體模組。	
-31162395a0	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	864	translate	P1	\nEven if they are intended for these bones, not all clothing mods will support every bone.	bone=骨骼#glossary	\n即使是為這些骨骼設計的服裝模組，也不一定支援每一根骨骼。	
-3ec6d0c822	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	865	translate	P1	\nIf you experience issues, try performing the same actions using posing tools.		\n若遇到問題，請嘗試使用擺姿勢工具進行相同的操作。	
-d585cf17da	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	869	preserve	-	{0} ({1})			
-3682f13ab7	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	870	translate	P1	(IVCS Compatible) {0}		（IVCS 相容）{0}	
-0449114840	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	905	internal-id	-	{0}_childscale			
-8bd5e45345	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	918	internal-id	-				
-2fb693ec5f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	942	translate	P1	Link '{0}' child bone scaling to parent scaling	bone=骨骼#glossary	將「{0}」的子骨骼縮放連結至父骨骼縮放	
-6023698bbc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	997	internal-id	-	##child-{0}-X			
-7fd91fdc31	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1019	internal-id	-	##child-{0}-Y			
-7f5acd5886	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1041	internal-id	-	##child-{0}-Z			
-ae2149407c	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1062	internal-id	-	##child-{0}-All			
-fdf79380e6	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1075	translate	P1	{0} - Child Bones		{0} - 子骨骼	
-f38ad3ab7e	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1075	translate	P1	Scale applied to child bones		套用至子骨骼的縮放	
+cebcea94d5	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	584	translate	P1	Position		位置	
+0aec014c65	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	585	translate	P1	Rotation	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉	
+8cabd00f6f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	586	translate	P1	Scale		縮放	
+5bb737ec40	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	592	translate	P1	Root		根骨骼	
+aac6882606	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	593	translate	P1	Spine		脊椎	
+d8d44ef1b7	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	594	translate	P1	Hair		頭髮	
+1dac0a26f1	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	595	translate	P1	Face		臉部	
+d7442cfe09	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	596	translate	P1	Eyes		眼睛	
+070abe8a2b	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	597	translate	P1	Ears	!Ears=耳部#Addon:746:0	耳朵	
+d4d82baa37	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	598	translate	P1	Cheeks		臉頰	
+8e1462030a	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	599	translate	P1	Lips		嘴唇	
+0fc7775cfd	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	600	translate	P1	Tongue		舌頭	
+df3155ec02	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	601	translate	P1	Jaw		下巴	
+4635660bb8	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	602	translate	P1	Chest	!Chest=儲物櫃#Addon:776:0	胸部	
+ac0581e5a2	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	603	translate	P1	Arms		手臂	
+d3289b51ef	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	604	translate	P1	Hands	!Hands=手臂#Addon:742:0;!Hands=・手臂#Addon:11985:0	手部	
+9837fab59f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	605	translate	P1	Tail		尾巴	
+d980d06fbf	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	606	translate	P1	Groin		鼠蹊部	
+5f4f2d53dc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	607	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	
+75b96f2be2	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	608	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	
+eccbe713e8	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	609	translate	P1	Earrings	Earrings=耳飾#Addon:14639:0	耳飾	
+0bfe66e8e4	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	610	translate	P1	Hat		帽子	
+e81b5ba0af	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	611	translate	P1	Cape		披風	
+ac567c797f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	612	translate	P1	Armor	Armor=裝備/飾品#Addon:1965:0;Armor=防具#Addon:4752:0	防具	
+e3e1ee1171	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	613	translate	P1	Skirt		裙子	
+524a61682a	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	614	translate	P1	Equipment	Equipment=裝備#Addon:11333:0	裝備	
+227173248e	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	615	translate	P1	Unknown		未知	
+7bc55a5a65	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	623	translate	P1	Reset '{0}' to default {1} values		將「{0}」重設為預設的{1}數值	
+e49a957135	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	639	translate	P1	Revert '{0}' to last saved {1} values	Revert=復原#Addon:6285:0	將「{0}」復原為上次儲存的{1}數值	
+fb5979ce35	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	654	internal-id	-	##Propagate{0}			
+e9b3aaa614	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	661	translate	P1	Apply '{0}' transformations to its child bones		將「{0}」的變換套用至其子骨骼	
+2684a0adbc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	677	internal-id	-	##Favorite{0}			
+7719701fdc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	688	translate	P1	Toggle favorite on '{0}' bone	Favorites=我的最愛#Addon:2081:0;bone=骨骼#glossary	切換「{0}」骨骼的我的最愛	
+4eb0136559	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	719	preserve	-	%.{0}f			
+09dcfbe141	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	737	preserve	-	%.{0}f			
+90f7babbbe	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	802	internal-id	-	##{0}-X			
+2b78e907f1	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	825	internal-id	-	##{0}-Y			
+6d78f6d679	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	848	internal-id	-	##{0}-Z			
+987aeca867	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	874	internal-id	-	##{0}-All			
+a6c2de8a42	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	893	parser	-	j_f_			
+9f5191090f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	898	translate	P1	This is a bone from modded skeleton.	bone=骨骼#glossary;skeleton=骨架#glossary	這是來自模組骨架的骨骼。	glossary: skeleton=骨架
+1036a0c2d7	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	899	translate	P1	\nIMPORTANT: The Customize+ team does not provide support for issues related to these bones.		\n重要：Customize+ 團隊不為與這些骨骼相關的問題提供支援。	
+d455b1c9c4	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	900	translate	P1	\nThese bones need special clothing and body mods designed specifically for them.		\n這些骨骼需要專為它們設計的特殊服裝與身體模組。	
+31162395a0	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	901	translate	P1	\nEven if they are intended for these bones, not all clothing mods will support every bone.	bone=骨骼#glossary	\n即使是為這些骨骼設計的服裝模組，也不一定支援每一根骨骼。	
+3ec6d0c822	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	902	translate	P1	\nIf you experience issues, try performing the same actions using posing tools.		\n若遇到問題，請嘗試使用擺姿勢工具進行相同的操作。	
+d585cf17da	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	906	preserve	-	{0} ({1})			
+3682f13ab7	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	907	translate	P1	(IVCS Compatible) {0}		（IVCS 相容）{0}	
+0449114840	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	942	internal-id	-	{0}_childscale			
+8bd5e45345	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	955	internal-id	-				
+2fb693ec5f	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	979	translate	P1	Link '{0}' child bone scaling to parent scaling	bone=骨骼#glossary	將「{0}」的子骨骼縮放連結至父骨骼縮放	
+6023698bbc	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1034	internal-id	-	##child-{0}-X			
+7fd91fdc31	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1056	internal-id	-	##child-{0}-Y			
+7f5acd5886	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1078	internal-id	-	##child-{0}-Z			
+ae2149407c	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1099	internal-id	-	##child-{0}-All			
+fdf79380e6	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1112	translate	P1	{0} - Child Bones		{0} - 子骨骼	
+f38ad3ab7e	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/BoneEditorPanel.cs	1112	translate	P1	Scale applied to child bones		套用至子骨骼的縮放	
 5d5cf3eadf	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	161	log	-	Blocked edited item change			
 00c28fed37	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	184	internal-id	-				
 93419e46ab	CustomizePlus/UI/Windows/MainWindow/Tabs/Templates/TemplateFileSystemSelector.cs	217	log	-	Error while performing clipboard/clone/create template action: {0}			
