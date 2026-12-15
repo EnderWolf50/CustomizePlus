@@ -106,7 +106,8 @@ public sealed class Template : ISavable
         var version = obj["Version"]?.ToObject<int>() ?? 0;
         return version switch
         {
-            4 or 5 => LoadV5(obj),
+            // Versions 6 and 7 from newer Customize+ add only Source and FileSystemPath, which this version has no use for.
+            4 or 5 or 6 or 7 => LoadV5(obj),
             _ => throw new Exception("The design to be loaded has no valid Version."),
         };
     }
